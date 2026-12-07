@@ -32,5 +32,6 @@ jobs:
 
       - uses: nrwl/nx-set-shas@v4
 
-      - run: pnpm nx format:check
-      - run: pnpm nx affected -t lint test build typecheck e2e
+      - run: pnpm run fmt:check
+      - run: pnpm run lint
+      - run: pnpm nx affected -t test build typecheck e2e

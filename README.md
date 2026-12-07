@@ -23,6 +23,20 @@ pnpm add -D <dep> -w         # add a root dev dependency (goes through the catal
 pnpm add <dep> --filter <pkg> # add a dependency to a single workspace package
 ```
 
+## Formatting and linting ([Oxc](https://oxc.rs))
+
+- **Formatter:** [oxfmt](https://oxc.rs/docs/guide/usage/formatter/quickstart), configured in `.oxfmtrc.json`
+- **Linter:** [oxlint](https://oxc.rs/docs/guide/usage/linter/quickstart), configured in `.oxlintrc.json`
+
+```sh
+pnpm fmt         # format the repo
+pnpm fmt:check   # check formatting (CI)
+pnpm lint        # lint the repo (CI)
+pnpm lint:fix    # apply safe lint fixes
+```
+
+Install the [Oxc VS Code extension](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode) for in-editor support.
+
 ## Generate a library
 
 ```sh

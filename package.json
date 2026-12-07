@@ -2,7 +2,12 @@
   "name": "@sanctuary/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "lint": "oxlint --no-error-on-unmatched-pattern",
+    "lint:fix": "oxlint --fix --no-error-on-unmatched-pattern",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
+  },
   "private": true,
   "dependencies": {},
   "devDependencies": {
@@ -12,7 +17,8 @@
     "@swc/helpers": "catalog:",
     "@types/node": "catalog:",
     "nx": "catalog:",
-    "prettier": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
     "tslib": "catalog:",
     "typescript": "catalog:"
   },
