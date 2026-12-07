@@ -1,13 +1,22 @@
 import { type ComponentProps, type ComponentType, useState } from 'react';
 import { cx } from '@sanctuary/react-core';
 import { FeelingIntensity, FeelingType } from '../../feelings';
-import { Angry } from './art/Angry';
-import { Focused } from './art/Focused';
-import { Happiness } from './art/Happiness';
-import { Masked } from './art/Masked';
-import { Mischievous } from './art/Mischievous';
-import { Sadness } from './art/Sadness';
-import { Villain } from './art/Villain';
+import { Angry } from './components/Angry/Angry';
+import { Anxious } from './components/Anxious/Anxious';
+import { Brave } from './components/Brave/Brave';
+import { Calm } from './components/Calm/Calm';
+import { Connected } from './components/Connected/Connected';
+import { Focused } from './components/Focused/Focused';
+import { Happiness } from './components/Happiness/Happiness';
+import { Hero } from './components/Hero/Hero';
+import { Lonely } from './components/Lonely/Lonely';
+import { Masked } from './components/Masked/Masked';
+import { Mischievous } from './components/Mischievous/Mischievous';
+import { Misunderstood } from './components/Misunderstood/Misunderstood';
+import { Proud } from './components/Proud/Proud';
+import { Sadness } from './components/Sadness/Sadness';
+import { Tired } from './components/Tired/Tired';
+import { Villain } from './components/Villain/Villain';
 
 const art: Record<
   FeelingType,
@@ -20,6 +29,15 @@ const art: Record<
   [FeelingType.Angry]: Angry,
   [FeelingType.Villain]: Villain,
   [FeelingType.Focused]: Focused,
+  [FeelingType.Hero]: Hero,
+  [FeelingType.Brave]: Brave,
+  [FeelingType.Anxious]: Anxious,
+  [FeelingType.Proud]: Proud,
+  [FeelingType.Misunderstood]: Misunderstood,
+  [FeelingType.Lonely]: Lonely,
+  [FeelingType.Connected]: Connected,
+  [FeelingType.Calm]: Calm,
+  [FeelingType.Tired]: Tired,
 };
 
 export type FeelingProps = Omit<ComponentProps<'button'>, 'children'> & {

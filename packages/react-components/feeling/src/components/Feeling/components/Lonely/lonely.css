@@ -1,0 +1,123 @@
+/*
+ * Every keyframe set starts and ends on the static pose and shares one duration,
+ * so the art can stop on any loop boundary without a jump.
+ * The eyes look left, then right, for someone who isn't there, then drop as the head sinks.
+ */
+.lonely-head {
+  --lonely-left: -3px;
+  --lonely-right: 3px;
+  --lonely-drop: 1px;
+  --lonely-sink: 1.5px;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+/* The light pupils already rest to the right, so they travel further left and barely right. */
+[data-intensity='light'] .lonely-head {
+  --lonely-left: -7px;
+  --lonely-drop: 1.5px;
+  --lonely-right: 0.5px;
+  --lonely-sink: 1px;
+}
+
+[data-intensity='high'] .lonely-head {
+  --lonely-left: -2px;
+  --lonely-right: 2px;
+  --lonely-drop: 0.5px;
+  --lonely-sink: 2.5px;
+}
+
+.lonely-pupils,
+.lonely-brow,
+.lonely-mouth,
+.lonely-star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .lonely-head {
+    animation: lonely-sink-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] .lonely-pupils {
+    animation: lonely-search-pupils 2.4s ease-in-out infinite;
+  }
+  [data-playing] .lonely-brow {
+    animation: lonely-droop-brow 2.4s ease-in-out infinite;
+  }
+  [data-playing] .lonely-mouth {
+    animation: lonely-press-mouth 2.4s ease-in-out infinite;
+  }
+  [data-playing] .lonely-star {
+    animation: lonely-twinkle-star 2.4s ease-in-out infinite;
+  }
+}
+
+/* Slow holds on each side: searching, not darting. */
+@keyframes lonely-search-pupils {
+  0%,
+  100% {
+    transform: none;
+  }
+  14%,
+  28% {
+    transform: translate(var(--lonely-left), 0);
+  }
+  44%,
+  56% {
+    transform: translate(var(--lonely-right), 0);
+  }
+  72%,
+  84% {
+    transform: translate(0, var(--lonely-drop));
+  }
+}
+
+@keyframes lonely-sink-head {
+  0%,
+  56%,
+  100% {
+    transform: none;
+  }
+  72%,
+  84% {
+    transform: translateY(var(--lonely-sink)) scale(1.01, 0.98);
+  }
+}
+
+/* The right brow sits in a mirrored group, so one rotation lifts both inner ends. */
+@keyframes lonely-droop-brow {
+  0%,
+  56%,
+  100% {
+    transform: none;
+  }
+  72%,
+  84% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes lonely-press-mouth {
+  0%,
+  56%,
+  100% {
+    transform: none;
+  }
+  72%,
+  84% {
+    transform: scale(0.88, 1.15);
+  }
+}
+
+@keyframes lonely-twinkle-star {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.5);
+    opacity: 0.5;
+  }
+}

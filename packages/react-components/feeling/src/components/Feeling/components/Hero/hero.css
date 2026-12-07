@@ -1,0 +1,175 @@
+/*
+ * Every keyframe set starts and ends on the static pose and shares one duration,
+ * so the art can stop on any loop boundary without a jump.
+ * Ta-da: a small dip, then the head rises with the chin up and the grin wide,
+ * the eyes and sparkles twinkle, and it all settles back.
+ */
+.hero-head {
+  --hero-rise: 3px;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+[data-intensity='light'] .hero-head {
+  --hero-rise: 2px;
+}
+
+[data-intensity='high'] .hero-head {
+  --hero-rise: 4px;
+}
+
+.hero-face,
+.hero-brow,
+.hero-mouth,
+.hero-glint,
+.hero-sparkle,
+.hero-sparkle-small {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero-curl {
+  transform-box: fill-box;
+  transform-origin: left top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .hero-head {
+    animation: hero-rise-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] .hero-face {
+    animation: hero-lift-face 2.4s ease-in-out infinite;
+  }
+  [data-playing] .hero-brow {
+    animation: hero-lift-brow 2.4s ease-in-out infinite;
+  }
+  [data-playing] .hero-mouth {
+    animation: hero-widen-mouth 2.4s ease-in-out infinite;
+  }
+  [data-playing] .hero-glint {
+    animation: hero-twinkle-glint 2.4s ease-in-out infinite;
+  }
+  [data-playing] .hero-sparkle {
+    animation: hero-twinkle-sparkle 2.4s ease-in-out infinite;
+  }
+  [data-playing] .hero-sparkle-small {
+    animation: hero-twinkle-sparkle-small 2.4s ease-in-out infinite;
+  }
+  [data-playing] .hero-curl {
+    animation: hero-bounce-curl 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes hero-rise-head {
+  0%,
+  100% {
+    transform: none;
+  }
+  14% {
+    transform: translateY(1px) scale(1.03, 0.97);
+  }
+  40%,
+  62% {
+    transform: translateY(calc(var(--hero-rise) * -1)) scale(0.98, 1.03);
+  }
+  84% {
+    transform: translateY(0.5px) scale(1.01, 0.99);
+  }
+}
+
+/* The features ride up the face, so the chin reads as lifted. */
+@keyframes hero-lift-face {
+  0%,
+  100% {
+    transform: none;
+  }
+  14% {
+    transform: translateY(0.5px);
+  }
+  40%,
+  62% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes hero-lift-brow {
+  0%,
+  100% {
+    transform: none;
+  }
+  40%,
+  62% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes hero-widen-mouth {
+  0%,
+  100% {
+    transform: none;
+  }
+  14% {
+    transform: scale(0.95, 0.92);
+  }
+  40%,
+  62% {
+    transform: scale(1.12, 1.15);
+  }
+}
+
+@keyframes hero-twinkle-glint {
+  0%,
+  30%,
+  70%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: scale(1.35);
+  }
+}
+
+/* The two sparkles twinkle one after the other. */
+@keyframes hero-twinkle-sparkle {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: scale(0.6);
+  }
+  45% {
+    transform: scale(1.3) rotate(45deg);
+  }
+  70% {
+    transform: rotate(90deg);
+  }
+}
+
+@keyframes hero-twinkle-sparkle-small {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  55% {
+    transform: scale(1.35) rotate(-45deg);
+  }
+  80% {
+    transform: scale(0.7) rotate(-90deg);
+  }
+}
+
+@keyframes hero-bounce-curl {
+  0%,
+  100% {
+    transform: none;
+  }
+  14% {
+    transform: rotate(4deg);
+  }
+  40%,
+  62% {
+    transform: rotate(-6deg);
+  }
+}

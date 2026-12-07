@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
-import { FeelingIntensity } from '../../../feelings';
-import { Head, ink, type Tones } from './Head';
+import { FeelingIntensity } from '../../../../feelings';
+import { Head, ink, type Tones } from '../Head/Head';
 import './villain.css';
 
 // Brow and eye are left-side shapes, mirrored for the right side.
