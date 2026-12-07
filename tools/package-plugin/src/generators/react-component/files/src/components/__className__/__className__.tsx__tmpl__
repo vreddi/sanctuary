@@ -1,0 +1,13 @@
+import type { ComponentProps } from 'react';
+import { cx } from '@sanctuary/react-core';
+
+export type <%= className %>Props = ComponentProps<'div'>;
+
+export function <%= className %>({ className, ...props }: <%= className %>Props) {
+  return (
+    <div
+      className={cx('rounded-md bg-ink-900 p-4 ring-1 ring-ink-800', className)}
+      {...props}
+    />
+  );
+}

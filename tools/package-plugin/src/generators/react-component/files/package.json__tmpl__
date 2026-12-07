@@ -1,0 +1,45 @@
+{
+  "name": "@sanctuary/react-<%= fileName %>",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint -c ../../../.oxlintrc.json"
+  },
+  "dependencies": {
+    "@sanctuary/react-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "catalog:",
+    "@types/react": "catalog:",
+    "oxlint": "catalog:",
+    "react": "catalog:",
+    "storybook": "catalog:",
+    "typescript": "catalog:typescript7"
+  },
+  "nx": {
+    "targets": {
+      "typecheck": {
+        "cache": true,
+        "inputs": [
+          "default",
+          "^default"
+        ]
+      },
+      "lint": {
+        "cache": true,
+        "inputs": [
+          "default",
+          "{workspaceRoot}/.oxlintrc.json"
+        ]
+      }
+    }
+  }
+}

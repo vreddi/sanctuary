@@ -46,3 +46,6 @@ Thumbs.db
 .nx/migrate-runs
 .claude/worktrees
 .claude/settings.local.json
+# Storybook
+storybook-static
+*storybook.log

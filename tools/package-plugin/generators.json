@@ -1,0 +1,9 @@
+{
+  "generators": {
+    "react-component": {
+      "factory": "./src/generators/react-component/generator",
+      "schema": "./src/generators/react-component/schema.json",
+      "description": "Generate a React component package under packages/react-components."
+    }
+  }
+}

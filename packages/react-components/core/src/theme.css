@@ -1,0 +1,44 @@
+/*
+ * Sanctuary design tokens. Consumers import this right after Tailwind:
+ *   @import 'tailwindcss';
+ *   @import '@sanctuary/react-core/theme.css';
+ */
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Scans every package under packages/react-components (paths resolve relative to this file), so apps need no extra config. */
+@source '../..';
+
+@theme {
+  --font-display:
+    'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  /* Surfaces: a blue-violet ink rather than neutral gray. */
+  --color-ink-950: oklch(0.15 0.02 275);
+  --color-ink-900: oklch(0.19 0.025 275);
+  --color-ink-800: oklch(0.25 0.03 275);
+  --color-ink-700: oklch(0.33 0.035 275);
+  --color-ink-400: oklch(0.66 0.03 275);
+  --color-ink-100: oklch(0.95 0.01 275);
+
+  /* XP gold: the primary accent outside any life domain. */
+  --color-glow: oklch(0.86 0.16 85);
+
+  /* One hue per life domain. */
+  --color-health: oklch(0.7 0.19 20);
+  --color-fitness: oklch(0.78 0.16 60);
+  --color-tasks: oklch(0.75 0.13 230);
+  --color-goals: oklch(0.72 0.17 300);
+  --color-wardrobe: oklch(0.78 0.14 165);
+}
+
+@layer base {
+  :root {
+    --accent: var(--color-glow);
+  }
+
+  body {
+    @apply bg-ink-950 font-display text-ink-100 antialiased;
+  }
+}
