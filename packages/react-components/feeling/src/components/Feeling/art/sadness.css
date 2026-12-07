@@ -1,0 +1,197 @@
+/*
+ * Every keyframe set starts and ends on the static pose and shares one duration,
+ * so the art can stop on any loop boundary without a jump.
+ * Light and moderate sigh; high sobs and sheds its tears.
+ */
+.sadness-head {
+  --sadness-slump: 3px;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+[data-intensity='light'] .sadness-head {
+  --sadness-slump: 1.5px;
+}
+
+.sadness-eye {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.sadness-brow,
+.sadness-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sadness-tear {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .sadness-head {
+    animation: sadness-sigh-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] .sadness-eye {
+    animation: sadness-sigh-eye 2.4s ease-in-out infinite;
+  }
+  [data-playing] .sadness-brow {
+    animation: sadness-sigh-brow 2.4s ease-in-out infinite;
+  }
+  [data-playing] .sadness-mouth {
+    animation: sadness-sigh-mouth 2.4s ease-in-out infinite;
+  }
+  [data-playing] .sadness-tear {
+    animation: sadness-sob-tear 2.4s ease-in-out infinite;
+  }
+
+  [data-playing] [data-intensity='high'] .sadness-head {
+    animation-name: sadness-sob-head;
+  }
+  [data-playing] [data-intensity='high'] .sadness-eye {
+    animation-name: sadness-sob-eye;
+  }
+  [data-playing] [data-intensity='high'] .sadness-brow {
+    animation-name: sadness-sob-brow;
+  }
+  [data-playing] [data-intensity='high'] .sadness-mouth {
+    animation-name: sadness-sob-mouth;
+  }
+}
+
+/* Sigh: the head sinks while the eyes close, then everything lifts back. */
+@keyframes sadness-sigh-head {
+  0%,
+  100% {
+    transform: none;
+  }
+  40%,
+  60% {
+    transform: translateY(var(--sadness-slump)) scale(1.02, 0.97);
+  }
+}
+
+@keyframes sadness-sigh-eye {
+  0%,
+  25%,
+  80%,
+  100% {
+    transform: none;
+  }
+  42%,
+  60% {
+    transform: scaleY(0.2);
+  }
+}
+
+/* The right brow sits in a mirrored group, so one rotation lifts both inner ends. */
+@keyframes sadness-sigh-brow {
+  0%,
+  100% {
+    transform: none;
+  }
+  40%,
+  60% {
+    transform: translateY(-1.5px) rotate(-7deg);
+  }
+}
+
+@keyframes sadness-sigh-mouth {
+  0%,
+  100% {
+    transform: none;
+  }
+  40%,
+  60% {
+    transform: scale(0.88, 1.2);
+  }
+}
+
+/* Sob: slump, then two sobs (32%, 56%) that the eyes and mouth hit in sync. */
+@keyframes sadness-sob-head {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  44%,
+  68% {
+    transform: translateY(3px) scale(1.03, 0.96);
+  }
+  32%,
+  56% {
+    transform: translateY(0.5px) scale(0.99, 1.01);
+  }
+}
+
+@keyframes sadness-sob-eye {
+  0%,
+  24%,
+  40%,
+  48%,
+  64%,
+  100% {
+    transform: none;
+  }
+  32%,
+  56% {
+    transform: scaleY(0.3);
+  }
+}
+
+@keyframes sadness-sob-brow {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  68% {
+    transform: translateY(-2px) rotate(-8deg);
+  }
+}
+
+@keyframes sadness-sob-mouth {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  44%,
+  68% {
+    transform: scale(0.92, 0.9);
+  }
+  32%,
+  56% {
+    transform: scale(1.08, 1.2);
+  }
+}
+
+/* The resting tear rolls off, then a new one wells up under the eye into the same spot. */
+@keyframes sadness-sob-tear {
+  0% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  38% {
+    transform: translateY(22px);
+    opacity: 1;
+  }
+  46% {
+    transform: translateY(28px) scale(0.6);
+    opacity: 0;
+  }
+  47% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  62% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
