@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
-import { FeelingIntensity } from '../../../feelings';
-import { Head, ink, type Tones } from './Head';
+import { FeelingIntensity } from '../../../../feelings';
+import { Head, ink, type Tones } from '../Head/Head';
 import './focused.css';
 
 // Left-side shapes only; the right side is the same shapes mirrored.

@@ -1,0 +1,119 @@
+/*
+ * Every keyframe set starts and ends on the static pose and shares one duration,
+ * so the art can stop on any loop boundary without a jump.
+ * One slow, deep breath: the head rises and fills on the inhale, then settles; the breath lines drift out on the exhale.
+ */
+.calm-head {
+  --calm-breath: 1.035;
+  --calm-rise: -2px;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+[data-intensity='light'] .calm-head {
+  --calm-breath: 1.025;
+  --calm-rise: -1.5px;
+}
+
+[data-intensity='high'] .calm-head {
+  --calm-breath: 1.045;
+  --calm-rise: -2.5px;
+}
+
+.calm-eye,
+.calm-brow,
+.calm-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Spreads out across the water from the middle. */
+.calm-ripple {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .calm-head {
+    animation: calm-breathe-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] .calm-brow {
+    animation: calm-lift-brow 2.4s ease-in-out infinite;
+  }
+  [data-playing] .calm-mouth {
+    animation: calm-ease-mouth 2.4s ease-in-out infinite;
+  }
+  [data-playing] .calm-ripple {
+    animation: calm-drift-ripple 2.4s ease-in-out infinite;
+  }
+  [data-playing] [data-intensity='light'] .calm-eye {
+    animation: calm-soften-eye 2.4s ease-in-out infinite;
+  }
+}
+
+/* Inhale to 45%, a brief hold, then a long exhale back to rest. */
+@keyframes calm-breathe-head {
+  0%,
+  100% {
+    transform: none;
+  }
+  45%,
+  55% {
+    transform: translateY(var(--calm-rise)) scale(var(--calm-breath));
+  }
+}
+
+@keyframes calm-lift-brow {
+  0%,
+  100% {
+    transform: none;
+  }
+  45%,
+  55% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes calm-ease-mouth {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+  75% {
+    transform: scale(1.06, 1.1);
+  }
+}
+
+/* Open eyes drift half shut with the inhale. */
+@keyframes calm-soften-eye {
+  0%,
+  100% {
+    transform: none;
+  }
+  45%,
+  55% {
+    transform: scaleY(0.75);
+  }
+}
+
+/* The lines ride out and fade with the exhale, then return from inside. */
+@keyframes calm-drift-ripple {
+  0%,
+  55% {
+    transform: none;
+    opacity: 1;
+  }
+  85% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+  86% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
