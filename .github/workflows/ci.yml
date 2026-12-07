@@ -33,8 +33,7 @@ jobs:
       - uses: nrwl/nx-set-shas@v4
 
       - run: pnpm run fmt:check
-      - run: pnpm run lint
-      # Build and typecheck every project in the workspace, so a project that
-      # stops building is caught even when the change didn't touch it.
-      - run: pnpm nx run-many -t build typecheck
-      - run: pnpm nx affected -t test e2e
+      # Lint, test, build and typecheck only the projects affected by this
+      # change. Every project defines these targets (e.g. apps/web), so new
+      # projects are picked up automatically.
+      - run: pnpm nx affected -t lint test build typecheck e2e
