@@ -36,7 +36,13 @@ pnpm add <dep> --filter <pkg> # add a dependency to a single workspace package
 | OpenCode       | `AGENTS.md`                                            | `.opencode/skills/`, `opencode.json`                                                               |
 | GitHub Copilot | `AGENTS.md`                                            | Not set up yet: Nx installs it through the VS Code CLI (`nx configure-ai-agents --agents copilot`) |
 
-Put project-specific agent guidance in `AGENTS.md`, outside the `<!-- nx configuration -->` markers. Do not add a `CLAUDE.md`: Claude Code reads `AGENTS.md` only when no `CLAUDE.md` exists. `nx configure-ai-agents` recreates `CLAUDE.md` for Claude Code, so delete it after re-running that command. For the same reason, `--check` always lists Claude Code as "update available".
+Put project-specific agent guidance in `AGENTS.md`, outside the `<!-- nx configuration -->` and `<!-- ponytail -->` markers. Do not add a `CLAUDE.md`: Claude Code reads `AGENTS.md` only when no `CLAUDE.md` exists. `nx configure-ai-agents` recreates `CLAUDE.md` for Claude Code, so delete it after re-running that command. For the same reason, `--check` always lists Claude Code as "update available".
+
+### Ponytail
+
+Every agent follows [Ponytail](https://github.com/DietrichGebert/ponytail): the smallest complete change, reuse before writing, never cut validation, security or accessibility. Its ruleset is vendored into `AGENTS.md` between the `<!-- ponytail -->` markers, so every agent above picks it up with no install. To update it, replace that block with the upstream [`AGENTS.md`](https://github.com/DietrichGebert/ponytail/blob/main/AGENTS.md) and bump the version in its header comment.
+
+The `/ponytail-review` and `/ponytail-audit` commands need the per-user plugin (see [Ponytail's INSTALL.md](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md)). Automated PR review is not set up yet.
 
 ## Formatting and linting ([Oxc](https://oxc.rs))
 
