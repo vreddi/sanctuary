@@ -1,4 +1,22 @@
-Welcome to your new TanStack Start app!
+# Sanctuary web
+
+TanStack Start + Clerk (auth) + Convex (database, and later the agent backend). Deployed on Vercel.
+
+## First-time setup
+
+1. `cp .env.example .env.local` and fill in the Clerk keys (Clerk dashboard → API keys).
+2. In the Clerk dashboard, activate the **Convex integration** and copy the **Frontend API URL**.
+3. `pnpm nx dev web` — runs `convex dev` (log in / pick a project on first run; it writes `CONVEX_DEPLOYMENT` and `VITE_CONVEX_URL` to `.env.local`) alongside Vite on port 3000.
+4. `pnpm exec convex env set CLERK_JWT_ISSUER_DOMAIN <Frontend API URL>` (from `apps/web`).
+5. Clerk dashboard → Webhooks → Add Endpoint: `https://<deployment>.convex.site/clerk-users-webhook`, events `user.created`, `user.updated`, `user.deleted`. Then `pnpm exec convex env set CLERK_WEBHOOK_SIGNING_SECRET <whsec_...>`.
+
+Convex functions live in `convex/`; commit `convex/_generated`. Users sync into the Convex `users` table on sign-in (`users.store`) and via the Clerk webhook (`convex/http.ts`).
+
+## Deploying (Vercel)
+
+- Vercel project root directory: `apps/web`. Build command comes from `vercel.json` (deploys Convex, then builds the app with the prod `VITE_CONVEX_URL`).
+- Vercel env vars: `CONVEX_DEPLOY_KEY` (Convex dashboard → production deploy key), `VITE_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` (production instance).
+- On the Convex production deployment, set `CLERK_JWT_ISSUER_DOMAIN` to the production Clerk Frontend API URL, and add a production Clerk webhook endpoint pointing at the prod `.convex.site` URL with its own `CLERK_WEBHOOK_SIGNING_SECRET`.
 
 # Getting Started
 
