@@ -6,7 +6,7 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "dev": "vite dev --port 3000",
+    "dev": "convex dev --start \"vite dev --port 3000\"",
     "generate-routes": "vite build",
     "build": "vite build",
     "preview": "vite preview",
@@ -14,12 +14,15 @@
     "lint": "oxlint -c ../../.oxlintrc.json"
   },
   "dependencies": {
+    "@clerk/backend": "catalog:",
+    "@clerk/tanstack-react-start": "catalog:",
     "@sanctuary/react-core": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "@tanstack/react-devtools": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-router-devtools": "catalog:",
     "@tanstack/react-start": "catalog:",
+    "convex": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "tailwindcss": "catalog:"
@@ -30,6 +33,7 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
+    "nitro": "catalog:",
     "oxlint": "catalog:",
     "typescript": "catalog:typescript7",
     "vite": "catalog:"
@@ -43,7 +47,7 @@
           "^production"
         ],
         "outputs": [
-          "{projectRoot}/dist"
+          "{projectRoot}/.output"
         ]
       },
       "typecheck": {

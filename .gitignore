@@ -49,3 +49,10 @@ Thumbs.db
 # Storybook
 storybook-static
 *storybook.log
+
+# Env files and local secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+.clerk/
+.vercel
