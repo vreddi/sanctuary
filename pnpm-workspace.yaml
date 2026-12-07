@@ -1,0 +1,27 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# Single source of truth for dependency versions across the monorepo.
+# Reference these from any package.json with `"<dep>": "catalog:"`.
+# https://pnpm.io/catalogs
+catalog:
+  '@nx/js': 24.1.0
+  '@swc-node/register': 1.11.1
+  '@swc/core': 1.15.8
+  '@swc/helpers': 0.5.18
+  '@types/node': ^24.0.0
+  nx: 24.1.0
+  oxfmt: ^0.81.0
+  oxlint: ^1.96.0
+  tslib: ^2.3.0
+  typescript: ~6.0.3
+
+# Only allow versions from the catalog; `pnpm add` writes new deps to the catalog.
+catalogMode: strict
+cleanupUnusedCatalogs: true
+
+# Dependencies allowed to run install/postinstall scripts.
+allowBuilds:
+  '@swc/core': true
+  nx: true

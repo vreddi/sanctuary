@@ -1,0 +1,26 @@
+{
+  "name": "@sanctuary/source",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "lint": "oxlint --no-error-on-unmatched-pattern",
+    "lint:fix": "oxlint --fix --no-error-on-unmatched-pattern",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
+  },
+  "private": true,
+  "dependencies": {},
+  "devDependencies": {
+    "@nx/js": "catalog:",
+    "@swc-node/register": "catalog:",
+    "@swc/core": "catalog:",
+    "@swc/helpers": "catalog:",
+    "@types/node": "catalog:",
+    "nx": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "tslib": "catalog:",
+    "typescript": "catalog:"
+  },
+  "packageManager": "pnpm@12.26.0"
+}
