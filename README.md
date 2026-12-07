@@ -46,9 +46,10 @@ Put project-specific agent guidance in `AGENTS.md`, outside the `<!-- nx configu
 ```sh
 pnpm fmt         # format the repo
 pnpm fmt:check   # check formatting (CI)
-pnpm lint        # lint the repo (CI)
-pnpm lint:fix    # apply safe lint fixes
+pnpm lint:fix    # apply safe lint fixes across the repo
 ```
+
+Linting runs per project through Nx (see [Run tasks](#run-tasks)).
 
 Install the [Oxc VS Code extension](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode) for in-editor support.
 
@@ -60,11 +61,13 @@ npx nx g @nx/js:lib packages/pkg1 --publishable --importPath=@my-org/pkg1
 
 ## Run tasks
 
-To build the library use:
+Workspace scripts run `build`, `lint` and `test` for every project that has that target:
 
-```sh
-npx nx run pkg1:build
-```
+| Script                                                    | What it runs                                      |
+| --------------------------------------------------------- | ------------------------------------------------- |
+| `pnpm build` / `pnpm lint` / `pnpm test`                  | All projects, reusing the Nx cache                |
+| `pnpm build:no-cache` / `lint:no-cache` / `test:no-cache` | All projects, skipping the Nx cache (full run)    |
+| `pnpm build:affected` / `lint:affected` / `test:affected` | Only projects affected by your changes vs. `main` |
 
 To run any task with Nx use:
 

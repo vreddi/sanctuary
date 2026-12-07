@@ -8,6 +8,7 @@
   "plugins": [
     {
       "plugin": "@nx/js/typescript",
+      "exclude": ["apps/web/**/*"],
       "options": {
         "typecheck": {
           "targetName": "typecheck"
