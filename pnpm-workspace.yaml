@@ -10,12 +10,33 @@ catalog:
   '@swc-node/register': 1.11.1
   '@swc/core': 1.15.8
   '@swc/helpers': 0.5.18
+  '@tailwindcss/vite': ^4.1.18
+  '@tanstack/devtools-vite': 0.8.7
+  '@tanstack/react-devtools': 0.10.15
+  '@tanstack/react-router': 1.171.0
+  '@tanstack/react-router-devtools': 1.167.5
+  '@tanstack/react-start': 1.170.1
   '@types/node': ^24.0.0
+  '@types/react': ^19.2.0
+  '@types/react-dom': ^19.2.0
+  '@vitejs/plugin-react': ^6.0.1
   nx: 24.1.0
   oxfmt: ^0.81.0
   oxlint: ^1.96.0
+  react: ^19.2.0
+  react-dom: ^19.2.0
+  tailwindcss: ^4.1.18
   tslib: ^2.3.0
   typescript: ~6.0.3
+  vite: ^8.0.0
+
+# Named catalogs for projects that intentionally diverge from the default.
+# Reference these with `"<dep>": "catalog:<name>"`.
+catalogs:
+  # TypeScript 7 (native compiler), used by apps/web. The root Nx tooling stays
+  # on the default catalog's TypeScript.
+  typescript7:
+    typescript: ~7.0.2
 
 # Only allow versions from the catalog; `pnpm add` writes new deps to the catalog.
 catalogMode: strict
@@ -24,4 +45,6 @@ cleanupUnusedCatalogs: true
 # Dependencies allowed to run install/postinstall scripts.
 allowBuilds:
   '@swc/core': true
+  esbuild: true
+  lightningcss: true
   nx: true

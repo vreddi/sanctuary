@@ -34,4 +34,7 @@ jobs:
 
       - run: pnpm run fmt:check
       - run: pnpm run lint
-      - run: pnpm nx affected -t test build typecheck e2e
+      # Build and typecheck every project in the workspace, so a project that
+      # stops building is caught even when the change didn't touch it.
+      - run: pnpm nx run-many -t build typecheck
+      - run: pnpm nx affected -t test e2e
