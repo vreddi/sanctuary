@@ -1,0 +1,43 @@
+{
+  "name": "@sanctuary/package-plugin",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "generators": "./generators.json",
+  "scripts": {
+    "test": "node --test \"src/**/*.spec.ts\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint -c ../../.oxlintrc.json"
+  },
+  "dependencies": {
+    "@nx/devkit": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:"
+  },
+  "nx": {
+    "targets": {
+      "test": {
+        "cache": true,
+        "inputs": [
+          "default"
+        ]
+      },
+      "typecheck": {
+        "cache": true,
+        "inputs": [
+          "default"
+        ]
+      },
+      "lint": {
+        "cache": true,
+        "inputs": [
+          "default",
+          "{workspaceRoot}/.oxlintrc.json"
+        ]
+      }
+    }
+  }
+}

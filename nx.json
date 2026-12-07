@@ -8,7 +8,12 @@
   "plugins": [
     {
       "plugin": "@nx/js/typescript",
-      "exclude": ["apps/web/**/*"],
+      "exclude": [
+        "apps/web/**/*",
+        "apps/storybook/**/*",
+        "packages/react-components/**/*",
+        "tools/**/*"
+      ],
       "options": {
         "typecheck": {
           "targetName": "typecheck"
