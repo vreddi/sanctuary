@@ -1,0 +1,118 @@
+/*
+ * Every keyframe set starts and ends on the static pose and shares one duration,
+ * so the art can stop on any loop boundary without a jump.
+ * The face clenches, shakes with a width that grows with the intensity, then lets go.
+ */
+.angry-head {
+  --angry-shake: 1.5px;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+[data-intensity='light'] .angry-head {
+  --angry-shake: 0.8px;
+}
+
+[data-intensity='high'] .angry-head {
+  --angry-shake: 2.5px;
+}
+
+.angry-eye {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.angry-mouth,
+.angry-vein {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .angry-head {
+    animation: angry-shake-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] .angry-brow {
+    animation: angry-press-brow 2.4s ease-in-out infinite;
+  }
+  [data-playing] .angry-eye {
+    animation: angry-narrow-eye 2.4s ease-in-out infinite;
+  }
+  [data-playing] .angry-mouth {
+    animation: angry-clench-mouth 2.4s ease-in-out infinite;
+  }
+  [data-playing] .angry-vein {
+    animation: angry-throb-vein 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes angry-shake-head {
+  0%,
+  100% {
+    transform: none;
+  }
+  18%,
+  78% {
+    transform: translateY(1px) scale(1.03, 0.97);
+  }
+  26%,
+  42%,
+  58% {
+    transform: translate(calc(var(--angry-shake) * -1), 1px) scale(1.03, 0.97);
+  }
+  34%,
+  50%,
+  66% {
+    transform: translate(var(--angry-shake), 1px) scale(1.03, 0.97);
+  }
+}
+
+@keyframes angry-press-brow {
+  0%,
+  100% {
+    transform: none;
+  }
+  18%,
+  78% {
+    transform: translateY(1.5px);
+  }
+}
+
+@keyframes angry-narrow-eye {
+  0%,
+  100% {
+    transform: none;
+  }
+  18%,
+  78% {
+    transform: scaleY(0.7);
+  }
+}
+
+@keyframes angry-clench-mouth {
+  0%,
+  100% {
+    transform: none;
+  }
+  18%,
+  78% {
+    transform: scale(1.06, 1.15);
+  }
+}
+
+/* Throbs on the head's shakes. */
+@keyframes angry-throb-vein {
+  0%,
+  18%,
+  38%,
+  62%,
+  86%,
+  100% {
+    transform: none;
+  }
+  26%,
+  50%,
+  74% {
+    transform: scale(1.4);
+  }
+}

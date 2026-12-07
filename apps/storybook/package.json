@@ -26,6 +26,9 @@
     "vite": "catalog:"
   },
   "nx": {
+    "implicitDependencies": [
+      "@sanctuary/react-*"
+    ],
     "targets": {
       "build": {
         "cache": true,
