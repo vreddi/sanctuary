@@ -1,0 +1,103 @@
+/*
+ * Every keyframe set starts and ends on the static pose and shares one duration,
+ * so the art can stop on any loop boundary without a jump.
+ * The head leans in while the eyes narrow; the tongue wiggles and the headband's tails flutter.
+ */
+.focused-head,
+.focused-eye {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.focused-tongue {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+.focused-tails {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .focused-head {
+    animation: focused-lean-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] .focused-eye {
+    animation: focused-narrow-eye 2.4s ease-in-out infinite;
+  }
+  [data-playing] .focused-brow {
+    animation: focused-lower-brow 2.4s ease-in-out infinite;
+  }
+  [data-playing] .focused-tongue {
+    animation: focused-wiggle-tongue 2.4s ease-in-out infinite;
+  }
+  [data-playing] .focused-tails {
+    animation: focused-flutter-tails 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes focused-lean-head {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  75% {
+    transform: translateY(1px) scale(1.04);
+  }
+}
+
+@keyframes focused-narrow-eye {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  75% {
+    transform: scaleY(0.65);
+  }
+}
+
+@keyframes focused-lower-brow {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  75% {
+    transform: translateY(1.5px);
+  }
+}
+
+@keyframes focused-wiggle-tongue {
+  0%,
+  30%,
+  75%,
+  100% {
+    transform: none;
+  }
+  39%,
+  57% {
+    transform: rotate(14deg);
+  }
+  48%,
+  66% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes focused-flutter-tails {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  60% {
+    transform: rotate(10deg);
+  }
+  40%,
+  80% {
+    transform: rotate(-8deg);
+  }
+}

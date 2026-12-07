@@ -1,8 +1,13 @@
 import { type ComponentProps, type ComponentType, useState } from 'react';
 import { cx } from '@sanctuary/react-core';
 import { FeelingIntensity, FeelingType } from '../../feelings';
+import { Angry } from './art/Angry';
+import { Focused } from './art/Focused';
+import { Happiness } from './art/Happiness';
 import { Masked } from './art/Masked';
+import { Mischievous } from './art/Mischievous';
 import { Sadness } from './art/Sadness';
+import { Villain } from './art/Villain';
 
 const art: Record<
   FeelingType,
@@ -10,6 +15,11 @@ const art: Record<
 > = {
   [FeelingType.Sadness]: Sadness,
   [FeelingType.Masked]: Masked,
+  [FeelingType.Happiness]: Happiness,
+  [FeelingType.Mischievous]: Mischievous,
+  [FeelingType.Angry]: Angry,
+  [FeelingType.Villain]: Villain,
+  [FeelingType.Focused]: Focused,
 };
 
 export type FeelingProps = Omit<ComponentProps<'button'>, 'children'> & {

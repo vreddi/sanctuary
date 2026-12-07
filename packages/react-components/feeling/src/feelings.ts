@@ -3,6 +3,12 @@ export enum FeelingType {
   Sadness = 'sadness',
   // Not having felt authentic: playing a character for school or work.
   Masked = 'masked',
+  Happiness = 'happiness',
+  Mischievous = 'mischievous',
+  Angry = 'angry',
+  // On a dark path, and it feels good.
+  Villain = 'villain',
+  Focused = 'focused',
 }
 
 // How strongly a feeling is felt; each feeling's art draws one variant per level.
