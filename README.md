@@ -23,6 +23,21 @@ pnpm add -D <dep> -w         # add a root dev dependency (goes through the catal
 pnpm add <dep> --filter <pkg> # add a dependency to a single workspace package
 ```
 
+## AI coding agents
+
+`AGENTS.md` is the single, tool-agnostic instruction file for every coding agent. The Nx-managed block inside it comes from `nx configure-ai-agents`. Each agent also gets the [Nx agent skills](https://github.com/nrwl/nx-ai-agents-config) and the Nx MCP server:
+
+| Agent          | Instructions                                           | Skills + MCP                                                                                       |
+| -------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Claude Code    | `AGENTS.md` (read natively when no `CLAUDE.md` exists) | Nx plugin enabled in `.claude/settings.json`                                                       |
+| Codex          | `AGENTS.md`                                            | `.agents/skills/`, `.codex/config.toml`                                                            |
+| Cursor         | `AGENTS.md`                                            | `.agents/skills/`, `.cursor/agents/`, Nx Console extension for MCP                                 |
+| Gemini CLI     | `AGENTS.md` (via `contextFileName`)                    | `.agents/skills/`, `.gemini/settings.json`                                                         |
+| OpenCode       | `AGENTS.md`                                            | `.opencode/skills/`, `opencode.json`                                                               |
+| GitHub Copilot | `AGENTS.md`                                            | Not set up yet: Nx installs it through the VS Code CLI (`nx configure-ai-agents --agents copilot`) |
+
+Put project-specific agent guidance in `AGENTS.md`, outside the `<!-- nx configuration -->` markers. Do not add a `CLAUDE.md`: Claude Code reads `AGENTS.md` only when no `CLAUDE.md` exists. `nx configure-ai-agents` recreates `CLAUDE.md` for Claude Code, so delete it after re-running that command. For the same reason, `--check` always lists Claude Code as "update available".
+
 ## Formatting and linting ([Oxc](https://oxc.rs))
 
 - **Formatter:** [oxfmt](https://oxc.rs/docs/guide/usage/formatter/quickstart), configured in `.oxfmtrc.json`
