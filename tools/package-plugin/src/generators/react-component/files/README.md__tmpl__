@@ -1,8 +1,17 @@
-# @sanctuary/react-<%= fileName %>
+## Install
+
+Add the workspace package to the app that uses it:
+
+```sh
+pnpm add @sanctuary/react-<%= fileName %> --workspace --filter <app>
+```
+
+Styling comes from `@sanctuary/react-core/theme.css`, which the app imports once, right after Tailwind.
+
+## Usage
 
 ```tsx
 import { <%= className %> } from '@sanctuary/react-<%= fileName %>';
 ```
 
-Styling comes from `@sanctuary/react-core/theme.css`, which the consuming app imports once.
-Components live in `src/components/<Name>/`; their stories show up in `apps/storybook` automatically.
+Components live in `src/components/<Name>/`; their stories, this file and `CHANGELOG.md` show up on the component's page in `apps/storybook` automatically.
