@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Sanctuary</title>
+  <circle cx="32" cy="32" r="30" fill="#4a4a50" stroke="#0c0c0e" stroke-width="4" />
+  <path
+    d="M32 12.500 47.500 17.500V31c0 10.500-7 17.500-15.500 22-8.500-4.500-15.500-11.500-15.500-22V17.500z"
+    fill="#5fdcc4"
+    stroke="#5fdcc4"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <path d="M32 43c-13.500-8.500-10.500-20.500 0-14 10.500-6.500 13.500 5.500 0 14z" fill="#4a4a50" />
+</svg>
