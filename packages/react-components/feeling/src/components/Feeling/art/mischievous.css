@@ -1,0 +1,102 @@
+/*
+ * Every keyframe set starts and ends on the static pose and shares one duration,
+ * so the art can stop on any loop boundary without a jump.
+ * A shifty look the other way, then the raised brow waggles; high snickers instead of tilting.
+ */
+.mischievous-head {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.mischievous-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .mischievous-head {
+    animation: mischievous-tilt-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] .mischievous-glints {
+    animation: mischievous-dart-glints 2.4s ease-in-out infinite;
+  }
+  [data-playing] .mischievous-brow {
+    animation: mischievous-waggle-brow 2.4s ease-in-out infinite;
+  }
+  [data-playing] .mischievous-mouth {
+    animation: mischievous-grin-mouth 2.4s ease-in-out infinite;
+  }
+
+  [data-playing] [data-intensity='high'] .mischievous-head {
+    animation-name: mischievous-snicker-head;
+  }
+}
+
+/* The glints slide across the eyes: a look the other way, then back. */
+@keyframes mischievous-dart-glints {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+  12%,
+  30% {
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes mischievous-waggle-brow {
+  0%,
+  50%,
+  66%,
+  82%,
+  100% {
+    transform: none;
+  }
+  58%,
+  74% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes mischievous-tilt-head {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+  60%,
+  80% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes mischievous-snicker-head {
+  0%,
+  50%,
+  92%,
+  100% {
+    transform: none;
+  }
+  58%,
+  70%,
+  82% {
+    transform: translateY(-2px) rotate(4deg);
+  }
+  64%,
+  76% {
+    transform: translateY(0.5px) rotate(4deg);
+  }
+}
+
+@keyframes mischievous-grin-mouth {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+  60%,
+  80% {
+    transform: scale(1.06, 1.1);
+  }
+}

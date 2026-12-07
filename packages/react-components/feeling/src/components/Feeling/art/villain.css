@@ -1,0 +1,100 @@
+/*
+ * Every keyframe set starts and ends on the static pose and shares one duration,
+ * so the art can stop on any loop boundary without a jump.
+ * The head dips to stare from under the brows while the eyes narrow, the red swells and the smirk grows.
+ */
+.villain-head,
+.villain-eye {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.villain-iris,
+.villain-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+[data-intensity='high'] .villain-eye {
+  filter: drop-shadow(0 0 2px #ff4b5f);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .villain-head {
+    animation: villain-loom-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] .villain-eye {
+    animation: villain-narrow-eye 2.4s ease-in-out infinite;
+  }
+  [data-playing] .villain-iris {
+    animation: villain-swell-iris 2.4s ease-in-out infinite;
+  }
+  [data-playing] .villain-mouth {
+    animation: villain-smirk-mouth 2.4s ease-in-out infinite;
+  }
+
+  [data-playing] [data-intensity='high'] .villain-eye {
+    animation-name: villain-flare-eye;
+  }
+}
+
+@keyframes villain-loom-head {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  72% {
+    transform: translateY(2px) rotate(-4deg);
+  }
+}
+
+@keyframes villain-narrow-eye {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  72% {
+    transform: scaleY(0.75);
+  }
+}
+
+@keyframes villain-swell-iris {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  72% {
+    transform: scale(1.5);
+  }
+}
+
+@keyframes villain-flare-eye {
+  0%,
+  100% {
+    transform: none;
+    filter: drop-shadow(0 0 2px #ff4b5f);
+  }
+  30%,
+  72% {
+    transform: scaleY(0.75);
+    filter: drop-shadow(0 0 6px #ff4b5f);
+  }
+  51% {
+    transform: scaleY(0.75);
+    filter: drop-shadow(0 0 3px #ff4b5f);
+  }
+}
+
+@keyframes villain-smirk-mouth {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  72% {
+    transform: scale(1.08, 1.15);
+  }
+}

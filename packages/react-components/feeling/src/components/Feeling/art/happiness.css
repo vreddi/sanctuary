@@ -1,0 +1,127 @@
+/*
+ * Every keyframe set starts and ends on the static pose and shares one duration,
+ * so the art can stop on any loop boundary without a jump.
+ * Light and moderate sway with a squinting smile; high laughs in three bounces.
+ */
+.happiness-head {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.happiness-eye,
+.happiness-mouth {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .happiness-head {
+    animation: happiness-sway-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] .happiness-eye {
+    animation: happiness-sway-eye 2.4s ease-in-out infinite;
+  }
+  [data-playing] .happiness-brow {
+    animation: happiness-lift-brow 2.4s ease-in-out infinite;
+  }
+  [data-playing] .happiness-mouth {
+    animation: happiness-sway-mouth 2.4s ease-in-out infinite;
+  }
+
+  [data-playing] [data-intensity='high'] .happiness-head {
+    animation-name: happiness-laugh-head;
+  }
+  /* The eyes are already squeezed shut, so they only ride along with the head. */
+  [data-playing] [data-intensity='high'] .happiness-eye {
+    animation-name: none;
+  }
+  [data-playing] [data-intensity='high'] .happiness-mouth {
+    animation-name: happiness-laugh-mouth;
+  }
+}
+
+/* Sway: the head rocks left then right while the smile widens and the eyes squint. */
+@keyframes happiness-sway-head {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-1.5px) rotate(-5deg);
+  }
+  65% {
+    transform: translateY(-1.5px) rotate(5deg);
+  }
+}
+
+@keyframes happiness-sway-eye {
+  0%,
+  15%,
+  85%,
+  100% {
+    transform: none;
+  }
+  30%,
+  65% {
+    transform: scaleY(0.6);
+  }
+}
+
+@keyframes happiness-lift-brow {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  65% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes happiness-sway-mouth {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  65% {
+    transform: scale(1.1, 1.2);
+  }
+}
+
+/* Laugh: three bounces (12%, 36%, 60%) that the mouth opens on, then a breath. */
+@keyframes happiness-laugh-head {
+  0%,
+  84%,
+  100% {
+    transform: none;
+  }
+  12%,
+  36%,
+  60% {
+    transform: translateY(-3px) scale(0.98, 1.03);
+  }
+  24%,
+  48%,
+  72% {
+    transform: translateY(1px) scale(1.03, 0.97);
+  }
+}
+
+@keyframes happiness-laugh-mouth {
+  0%,
+  84%,
+  100% {
+    transform: none;
+  }
+  12%,
+  36%,
+  60% {
+    transform: scale(1.05, 1.12);
+  }
+  24%,
+  48%,
+  72% {
+    transform: scale(0.97, 0.82);
+  }
+}
