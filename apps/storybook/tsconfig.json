@@ -1,5 +1,5 @@
 {
-  "include": [".storybook/*.ts"],
+  "include": [".storybook/*.ts", ".storybook/*.tsx"],
   "compilerOptions": {
     "target": "ES2022",
     "jsx": "react-jsx",

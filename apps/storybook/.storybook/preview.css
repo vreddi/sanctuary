@@ -1,2 +1,4 @@
 @import 'tailwindcss';
 @import '@sanctuary/react-core/theme.css';
+/* The component page lives outside the directories theme.css already scans. */
+@source '../../../tools/storybook/src';

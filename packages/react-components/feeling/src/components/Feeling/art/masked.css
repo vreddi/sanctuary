@@ -1,0 +1,147 @@
+/*
+ * Every keyframe set starts and ends on the static pose and shares one duration,
+ * so the art can stop on any loop boundary without a jump.
+ * Light: the half mask slips off and is pushed back. Moderate: a nervous glance, then the mask tips.
+ * High: the mask never moves; the head performs and the eyes behind show for a moment.
+ */
+.masked-head,
+.masked-mask {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.masked-pupils,
+.masked-grin {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] [data-intensity='light'] .masked-head {
+    animation: masked-slip-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] [data-intensity='light'] .masked-mask {
+    animation: masked-slip-mask 2.4s ease-in-out infinite;
+  }
+
+  [data-playing] [data-intensity='moderate'] .masked-pupils {
+    animation: masked-peek-pupils 2.4s ease-in-out infinite;
+  }
+  [data-playing] [data-intensity='moderate'] .masked-mask {
+    animation: masked-peek-mask 2.4s ease-in-out infinite;
+  }
+
+  [data-playing] [data-intensity='high'] .masked-head {
+    animation: masked-act-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] [data-intensity='high'] .masked-grin {
+    animation: masked-act-grin 2.4s ease-in-out infinite;
+  }
+  [data-playing] [data-intensity='high'] .masked-pupils {
+    animation: masked-act-pupils 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes masked-slip-head {
+  0%,
+  78%,
+  100% {
+    transform: none;
+  }
+  30%,
+  58% {
+    transform: translateY(2px) scale(1.02, 0.97);
+  }
+}
+
+@keyframes masked-slip-mask {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  58% {
+    transform: translate(13px, 3px) rotate(14deg);
+  }
+  78% {
+    transform: translate(-1.5px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes masked-peek-pupils {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  10% {
+    transform: translateX(-3px);
+  }
+  20% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes masked-peek-mask {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  45%,
+  65% {
+    transform: translateY(1px) rotate(11deg);
+  }
+  80% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes masked-act-head {
+  0%,
+  100% {
+    transform: none;
+  }
+  12%,
+  36% {
+    transform: rotate(-6deg);
+  }
+  24%,
+  48% {
+    transform: rotate(6deg);
+  }
+  60% {
+    transform: none;
+  }
+}
+
+@keyframes masked-act-grin {
+  0%,
+  100% {
+    transform: none;
+  }
+  12%,
+  24%,
+  36%,
+  48% {
+    transform: scale(1.08, 1.05);
+  }
+  18%,
+  30%,
+  42% {
+    transform: none;
+  }
+}
+
+@keyframes masked-act-pupils {
+  0%,
+  58%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+  68%,
+  84% {
+    opacity: 1;
+  }
+}

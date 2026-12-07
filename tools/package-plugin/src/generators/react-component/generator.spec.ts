@@ -14,6 +14,8 @@ test('generates a react component package', async () => {
     '@sanctuary/react-mood-ring',
   );
   for (const file of [
+    'README.md',
+    'CHANGELOG.md',
     'src/index.ts',
     'src/components/MoodRing/MoodRing.tsx',
     'src/components/MoodRing/MoodRing.stories.tsx',
