@@ -24,39 +24,5 @@
     "tailwindcss": "catalog:",
     "typescript": "catalog:typescript7",
     "vite": "catalog:"
-  },
-  "nx": {
-    "implicitDependencies": [
-      "@sanctuary/react-*"
-    ],
-    "targets": {
-      "build": {
-        "cache": true,
-        "inputs": [
-          "production",
-          "^production"
-        ],
-        "outputs": [
-          "{projectRoot}/storybook-static"
-        ]
-      },
-      "typecheck": {
-        "cache": true,
-        "inputs": [
-          "default",
-          "^default"
-        ]
-      },
-      "lint": {
-        "cache": true,
-        "inputs": [
-          "default",
-          "{workspaceRoot}/.oxlintrc.json"
-        ]
-      },
-      "storybook": {
-        "continuous": true
-      }
-    }
   }
 }

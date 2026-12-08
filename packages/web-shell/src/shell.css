@@ -1,0 +1,5 @@
+/*
+ * Lets Tailwind see the classes used by the shell. Apps import this after the theme:
+ *   @import '@sanctuary/web-shell/shell.css';
+ */
+@source './';

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "@sanctuary/web-wardrobe",
+  "projectType": "application",
+  "sourceRoot": "apps/web-wardrobe/src",
+  "targets": {
+    "build": {
+      "cache": true,
+      "inputs": ["production", "^production"],
+      "outputs": ["{projectRoot}/.output"]
+    },
+    "typecheck": {
+      "cache": true,
+      "inputs": ["default", "^default"]
+    },
+    "lint": {
+      "cache": true,
+      "inputs": ["default", "{workspaceRoot}/.oxlintrc.json"]
+    },
+    "dev": {
+      "continuous": true
+    },
+    "preview": {
+      "continuous": true,
+      "dependsOn": ["build"]
+    }
+  }
+}

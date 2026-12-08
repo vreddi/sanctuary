@@ -6,7 +6,7 @@ TanStack Start + Clerk (auth) + Convex (database, and later the agent backend). 
 
 1. `cp .env.example .env.local` and fill in the Clerk keys (Clerk dashboard → API keys).
 2. In the Clerk dashboard, activate the **Convex integration** and copy the **Frontend API URL**.
-3. `pnpm nx dev web` — runs `convex dev` (log in / pick a project on first run; it writes `CONVEX_DEPLOYMENT` and `VITE_CONVEX_URL` to `.env.local`) alongside Vite on port 3000.
+3. `pnpm nx dev @sanctuary/web` — runs `convex dev` (log in / pick a project on first run; it writes `CONVEX_DEPLOYMENT` and `VITE_CONVEX_URL` to `.env.local`) alongside Vite on port 3000. It also starts the micro-frontends (`apps/web-wardrobe`, `web-fitness`, `web-tasks`, `web-food`) and sideloads them through the Vite proxy at http://localhost:3000/wardrobe/ etc. Give each one a `.env.local` first (see its README). The list lives in `packages/web-shell/src/microfrontends.ts`.
 4. `pnpm exec convex env set CLERK_JWT_ISSUER_DOMAIN <Frontend API URL>` (from `apps/web`).
 5. Clerk dashboard → Webhooks → Add Endpoint: `https://<deployment>.convex.site/clerk-users-webhook`, events `user.created`, `user.updated`, `user.deleted`. Then `pnpm exec convex env set CLERK_WEBHOOK_SIGNING_SECRET <whsec_...>`.
 

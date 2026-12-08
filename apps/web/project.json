@@ -1,0 +1,39 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "@sanctuary/web",
+  "projectType": "application",
+  "sourceRoot": "apps/web/src",
+  "targets": {
+    "build": {
+      "cache": true,
+      "inputs": ["production", "^production"],
+      "outputs": ["{projectRoot}/.output"]
+    },
+    "typecheck": {
+      "cache": true,
+      "inputs": ["default", "^default"]
+    },
+    "lint": {
+      "cache": true,
+      "inputs": ["default", "{workspaceRoot}/.oxlintrc.json"]
+    },
+    "dev": {
+      "continuous": true,
+      "dependsOn": [
+        {
+          "projects": [
+            "@sanctuary/web-wardrobe",
+            "@sanctuary/web-fitness",
+            "@sanctuary/web-tasks",
+            "@sanctuary/web-food"
+          ],
+          "target": "dev"
+        }
+      ]
+    },
+    "preview": {
+      "continuous": true,
+      "dependsOn": ["build"]
+    }
+  }
+}

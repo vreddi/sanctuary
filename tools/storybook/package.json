@@ -21,22 +21,5 @@
     "react": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:typescript7"
-  },
-  "nx": {
-    "targets": {
-      "typecheck": {
-        "cache": true,
-        "inputs": [
-          "default"
-        ]
-      },
-      "lint": {
-        "cache": true,
-        "inputs": [
-          "default",
-          "{workspaceRoot}/.oxlintrc.json"
-        ]
-      }
-    }
   }
 }
