@@ -14,7 +14,7 @@ const config = defineConfig({
     // Dev-only sideloading: serves each micro-frontend on this origin, as production rewrites will.
     proxy: Object.fromEntries(
       microfrontends.map(({ name, port }) => [
-        `^/${name}(/|$)`,
+        `^/${name}(/|\\?|$)`,
         { target: `http://localhost:${port}`, ws: true },
       ]),
     ),

@@ -10,6 +10,7 @@
     "generate-routes": "vite build",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test \"src/**/*.spec.ts\"",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint -c ../../.oxlintrc.json"
   },

@@ -6,7 +6,16 @@
   "targets": {
     "build": {
       "cache": true,
-      "inputs": ["production", "^production"],
+      "inputs": [
+        "production",
+        "^production",
+        {
+          "env": "VITE_CONVEX_URL"
+        },
+        {
+          "env": "VITE_CLERK_PUBLISHABLE_KEY"
+        }
+      ],
       "outputs": ["{projectRoot}/.output"]
     },
     "typecheck": {
