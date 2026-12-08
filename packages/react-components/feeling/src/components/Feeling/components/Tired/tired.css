@@ -1,0 +1,164 @@
+/*
+ * Every keyframe set starts and ends on the static pose and shares one duration,
+ * so the art can stop on any loop boundary without a jump.
+ * Light droops and blinks slowly; moderate and high yawn big, then nod off and back.
+ */
+.tired-head {
+  --tired-yawn: 1.8;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+/* The exhausted mouth already hangs open, so it has less left to stretch. */
+[data-intensity='high'] .tired-head {
+  --tired-yawn: 1.35;
+}
+
+.tired-eye {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.tired-mouth {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+.tired-zs {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .tired-head {
+    animation: tired-yawn-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] .tired-eye {
+    animation: tired-yawn-eye 2.4s ease-in-out infinite;
+  }
+  [data-playing] .tired-mouth {
+    animation: tired-yawn-mouth 2.4s ease-in-out infinite;
+  }
+  [data-playing] .tired-zs {
+    animation: tired-float-zs 2.4s ease-in-out infinite;
+  }
+
+  [data-playing] [data-intensity='light'] .tired-head {
+    animation-name: tired-droop-head;
+  }
+  [data-playing] [data-intensity='light'] .tired-eye {
+    animation-name: tired-droop-eye;
+  }
+  [data-playing] [data-intensity='light'] .tired-mouth {
+    animation-name: tired-droop-mouth;
+  }
+}
+
+/* Yawn: stretch up (15-40%), droop (55%), nod back up and drop once more (70-82%), then rest. */
+@keyframes tired-yawn-head {
+  0%,
+  100% {
+    transform: none;
+  }
+  15%,
+  40% {
+    transform: translateY(-2px) scale(0.98, 1.04);
+  }
+  55% {
+    transform: translateY(3px) scale(1.02, 0.97);
+  }
+  70% {
+    transform: translateY(0.5px);
+  }
+  82% {
+    transform: translateY(2.5px) scale(1.01, 0.98);
+  }
+}
+
+@keyframes tired-yawn-eye {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+  15%,
+  40% {
+    transform: scaleY(0.15);
+  }
+  55% {
+    transform: scaleY(0.6);
+  }
+}
+
+@keyframes tired-yawn-mouth {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+  15%,
+  40% {
+    transform: scale(1.1, var(--tired-yawn));
+  }
+}
+
+/* The resting z's drift up and fade, then fresh ones grow back in place. */
+@keyframes tired-float-zs {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  40% {
+    transform: translate(3px, -5px) scale(1.1);
+    opacity: 0;
+  }
+  41%,
+  60% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  61% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Droop: the head sinks while the lids slide shut, then it catches itself. */
+@keyframes tired-droop-head {
+  0%,
+  100% {
+    transform: none;
+  }
+  40%,
+  60% {
+    transform: translateY(2px) scale(1.01, 0.98);
+  }
+}
+
+@keyframes tired-droop-eye {
+  0%,
+  25%,
+  80%,
+  100% {
+    transform: none;
+  }
+  42%,
+  62% {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes tired-droop-mouth {
+  0%,
+  100% {
+    transform: none;
+  }
+  40%,
+  60% {
+    transform: scale(0.94, 1.3);
+  }
+}

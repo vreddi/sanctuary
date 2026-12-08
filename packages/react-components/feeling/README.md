@@ -33,6 +33,6 @@ import {
 
 ## Adding a feeling
 
-Each feeling's art is an inline SVG (one variant per intensity) plus a CSS file in `src/components/Feeling/art/`. Its keyframes start and end on the static pose, so the animation can stop on a loop boundary without a jump.
+Each feeling's art is an inline SVG (one variant per intensity) plus a CSS file, in its own folder under `src/components/Feeling/components/`. Its keyframes start and end on the static pose, so the animation can stop on a loop boundary without a jump.
 
 Add the feeling to `FeelingType` in `src/feelings.ts`; typecheck fails until it has art.

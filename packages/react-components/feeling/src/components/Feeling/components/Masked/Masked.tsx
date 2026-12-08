@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
-import { FeelingIntensity } from '../../../feelings';
-import { Head, ink, type Tones } from './Head';
+import { FeelingIntensity } from '../../../../feelings';
+import { Head, ink, type Tones } from '../Head/Head';
 import './masked.css';
 
 const tones: Record<FeelingIntensity, Tones> = {

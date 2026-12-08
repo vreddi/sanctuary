@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
-import { FeelingIntensity } from '../../../feelings';
-import { Head, ink, type Tones } from './Head';
+import { FeelingIntensity } from '../../../../feelings';
+import { Head, ink, type Tones } from '../Head/Head';
 import './mischievous.css';
 
 // The face is lopsided: only the eye shape is mirrored, and both glints sit to the right for a sideways glance.

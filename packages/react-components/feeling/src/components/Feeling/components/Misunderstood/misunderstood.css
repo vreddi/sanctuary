@@ -1,0 +1,105 @@
+/*
+ * Every keyframe set starts and ends on the static pose and shares one duration,
+ * so the art can stop on any loop boundary without a jump.
+ * The head tilts as if trying to explain, the brows bounce on each try, then it all settles back.
+ */
+.misunderstood-head {
+  --misunderstood-tilt: -6deg;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+[data-intensity='light'] .misunderstood-head {
+  --misunderstood-tilt: -4deg;
+}
+
+[data-intensity='high'] .misunderstood-head {
+  --misunderstood-tilt: -8deg;
+}
+
+.misunderstood-brow,
+.misunderstood-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.misunderstood-question {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .misunderstood-head {
+    animation: misunderstood-tilt-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] .misunderstood-brow {
+    animation: misunderstood-bounce-brow 2.4s ease-in-out infinite;
+  }
+  [data-playing] .misunderstood-mouth {
+    animation: misunderstood-wobble-mouth 2.4s ease-in-out infinite;
+  }
+  [data-playing] .misunderstood-question {
+    animation: misunderstood-bob-question 2.4s ease-in-out infinite;
+  }
+}
+
+/* Two tries at explaining (25%, 55%), then a small shrug back past upright. */
+@keyframes misunderstood-tilt-head {
+  0%,
+  100% {
+    transform: none;
+  }
+  25%,
+  55% {
+    transform: rotate(var(--misunderstood-tilt));
+  }
+  40% {
+    transform: rotate(calc(var(--misunderstood-tilt) * 0.6));
+  }
+  80% {
+    transform: rotate(calc(var(--misunderstood-tilt) * -0.25));
+  }
+}
+
+@keyframes misunderstood-bounce-brow {
+  0%,
+  40%,
+  70%,
+  100% {
+    transform: none;
+  }
+  25%,
+  55% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes misunderstood-wobble-mouth {
+  0%,
+  100% {
+    transform: none;
+  }
+  25%,
+  55% {
+    transform: translateX(-1.5px) scale(0.9, 1.15);
+  }
+  40% {
+    transform: translateX(1px) scale(1.05, 0.9);
+  }
+}
+
+@keyframes misunderstood-bob-question {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(-2px) rotate(12deg);
+  }
+  50% {
+    transform: translateY(0.5px) rotate(-10deg);
+  }
+  75% {
+    transform: translateY(-1.5px) rotate(6deg);
+  }
+}

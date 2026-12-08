@@ -46,8 +46,37 @@ export const Default: Story = {
   },
 };
 
+// Details a feeling draws only at High, or more of at High (Brave and Anxious add sweat drops).
+const highDetails: Partial<Record<FeelingType, string>> = {
+  [FeelingType.Hero]: '.hero-sparkle',
+  [FeelingType.Brave]: '.brave-sweat',
+  [FeelingType.Anxious]: '.anxious-drop',
+  [FeelingType.Proud]: '.proud-shine',
+  [FeelingType.Misunderstood]: '.misunderstood-question',
+  [FeelingType.Lonely]: '.lonely-star',
+  [FeelingType.Connected]: '.connected-heart',
+  [FeelingType.Calm]: '.calm-ripple',
+  [FeelingType.Tired]: '.tired-zs',
+};
+
 /** Every feeling at every intensity; each has its own art and animation. */
 export const Gallery: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const count = (feeling: string, intensity: string, selector: string) =>
+      canvas
+        .getByRole('button', { name: `${feeling}, ${intensity}` })
+        .querySelectorAll(selector).length;
+    for (const [feeling, selector] of Object.entries(highDetails)) {
+      const high = count(feeling, FeelingIntensity.High, selector);
+      await expect(high).toBeGreaterThan(
+        count(feeling, FeelingIntensity.Moderate, selector),
+      );
+      await expect(high).toBeGreaterThan(
+        count(feeling, FeelingIntensity.Light, selector),
+      );
+    }
+  },
   render: (args) => (
     <div className="grid grid-cols-3 gap-3">
       {Object.values(FeelingType).flatMap((feeling) =>

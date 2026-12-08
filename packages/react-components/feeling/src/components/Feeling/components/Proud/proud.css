@@ -1,0 +1,142 @@
+/*
+ * Every keyframe set starts and ends on the static pose and shares one duration,
+ * so the art can stop on any loop boundary without a jump.
+ * The head puffs up and lifts its chin, holds it, then settles with a small "hmph" nod.
+ */
+.proud-head {
+  --proud-puff: 1.04;
+  --proud-lift: 2.5px;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+[data-intensity='light'] .proud-head {
+  --proud-puff: 1.02;
+  --proud-lift: 1.5px;
+}
+
+[data-intensity='high'] .proud-head {
+  --proud-puff: 1.06;
+  --proud-lift: 3.5px;
+}
+
+.proud-face,
+.proud-mouth,
+.proud-blush,
+.proud-shine {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.proud-eye {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .proud-head {
+    animation: proud-puff-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] .proud-face {
+    animation: proud-lift-face 2.4s ease-in-out infinite;
+  }
+  [data-playing] .proud-mouth {
+    animation: proud-widen-mouth 2.4s ease-in-out infinite;
+  }
+  [data-playing] .proud-blush {
+    animation: proud-glow-blush 2.4s ease-in-out infinite;
+  }
+  [data-playing] .proud-shine {
+    animation: proud-gleam-shine 2.4s ease-in-out infinite;
+  }
+  [data-playing] [data-intensity='light'] .proud-eye {
+    animation: proud-lower-eye 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes proud-puff-head {
+  0%,
+  72%,
+  100% {
+    transform: none;
+  }
+  28%,
+  58% {
+    transform: scale(var(--proud-puff));
+  }
+}
+
+/* Chin up while puffed, then a small nod down before settling. */
+@keyframes proud-lift-face {
+  0%,
+  100% {
+    transform: none;
+  }
+  28%,
+  58% {
+    transform: translateY(calc(var(--proud-lift) * -1)) scaleY(0.97);
+  }
+  74% {
+    transform: translateY(1.5px);
+  }
+  86% {
+    transform: none;
+  }
+}
+
+@keyframes proud-widen-mouth {
+  0%,
+  100% {
+    transform: none;
+  }
+  28%,
+  58% {
+    transform: scale(1.08, 1);
+  }
+  74% {
+    transform: none;
+  }
+}
+
+@keyframes proud-glow-blush {
+  0%,
+  100% {
+    transform: none;
+  }
+  28%,
+  58% {
+    transform: scale(1.15);
+  }
+  74% {
+    transform: none;
+  }
+}
+
+/* Gleams once at the top of the puff. */
+@keyframes proud-gleam-shine {
+  0%,
+  28%,
+  58%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  20% {
+    opacity: 0.3;
+  }
+  43% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes proud-lower-eye {
+  0%,
+  72%,
+  100% {
+    transform: none;
+  }
+  28%,
+  58% {
+    transform: scaleY(0.6);
+  }
+}

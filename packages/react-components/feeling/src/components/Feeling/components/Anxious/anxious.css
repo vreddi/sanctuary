@@ -1,0 +1,139 @@
+/*
+ * Every keyframe set starts and ends on the static pose and shares one duration,
+ * so the art can stop on any loop boundary without a jump.
+ * The head trembles all loop long, harder with the intensity, while the eyes dart
+ * left, right and left again checking for danger and the sweat trickles down.
+ */
+.anxious-head {
+  --anxious-tremble: 1px;
+  --anxious-dart: 3px;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+[data-intensity='light'] .anxious-head {
+  --anxious-tremble: 0.6px;
+  --anxious-dart: 1.5px;
+}
+
+[data-intensity='high'] .anxious-head {
+  --anxious-tremble: 1.8px;
+  --anxious-dart: 4.5px;
+}
+
+.anxious-brow,
+.anxious-pupils {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anxious-drop {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .anxious-head {
+    animation: anxious-tremble-head 2.4s ease-in-out infinite;
+  }
+  [data-playing] .anxious-pupils {
+    animation: anxious-dart-pupils 2.4s ease-in-out infinite;
+  }
+  [data-playing] .anxious-brow {
+    animation: anxious-lift-brow 2.4s ease-in-out infinite;
+  }
+  [data-playing] .anxious-drop {
+    animation: anxious-trickle-drop 2.4s ease-in-out infinite;
+  }
+}
+
+/* A quick back-and-forth every 0.12s. */
+@keyframes anxious-tremble-head {
+  0%,
+  100% {
+    transform: none;
+  }
+  5%,
+  15%,
+  25%,
+  35%,
+  45%,
+  55%,
+  65%,
+  75%,
+  85%,
+  95% {
+    transform: translateX(calc(var(--anxious-tremble) * -1));
+  }
+  10%,
+  20%,
+  30%,
+  40%,
+  50%,
+  60%,
+  70%,
+  80%,
+  90% {
+    transform: translateX(var(--anxious-tremble));
+  }
+}
+
+@keyframes anxious-dart-pupils {
+  0%,
+  88%,
+  100% {
+    transform: none;
+  }
+  10%,
+  30%,
+  66%,
+  80% {
+    transform: translateX(calc(var(--anxious-dart) * -1));
+  }
+  40%,
+  58% {
+    transform: translateX(var(--anxious-dart));
+  }
+}
+
+/* The brows jump up while the eyes are searching. */
+@keyframes anxious-lift-brow {
+  0%,
+  88%,
+  100% {
+    transform: none;
+  }
+  10%,
+  80% {
+    transform: translateY(-1.5px);
+  }
+}
+
+/* The resting drop runs off, then a new one beads up in the same spot. */
+@keyframes anxious-trickle-drop {
+  0% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  40% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+  48% {
+    transform: translateY(9px) scale(0.6);
+    opacity: 0;
+  }
+  49% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  62% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
