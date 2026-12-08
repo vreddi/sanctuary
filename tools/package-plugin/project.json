@@ -1,0 +1,20 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "@sanctuary/package-plugin",
+  "projectType": "library",
+  "sourceRoot": "tools/package-plugin/src",
+  "targets": {
+    "test": {
+      "cache": true,
+      "inputs": ["default"]
+    },
+    "typecheck": {
+      "cache": true,
+      "inputs": ["default"]
+    },
+    "lint": {
+      "cache": true,
+      "inputs": ["default", "{workspaceRoot}/.oxlintrc.json"]
+    }
+  }
+}

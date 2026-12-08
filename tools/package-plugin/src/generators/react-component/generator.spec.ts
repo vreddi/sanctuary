@@ -13,6 +13,10 @@ test('generates a react component package', async () => {
     readJson(tree, `${root}/package.json`).name,
     '@sanctuary/react-mood-ring',
   );
+  assert.equal(
+    readJson(tree, `${root}/project.json`).name,
+    '@sanctuary/react-mood-ring',
+  );
   for (const file of [
     'README.md',
     'CHANGELOG.md',

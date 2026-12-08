@@ -1,5 +1,5 @@
 {
-  "name": "web",
+  "name": "@sanctuary/web",
   "private": true,
   "type": "module",
   "imports": {
@@ -10,6 +10,7 @@
     "generate-routes": "vite build",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test \"src/**/*.spec.ts\"",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint -c ../../.oxlintrc.json"
   },
@@ -17,6 +18,7 @@
     "@clerk/backend": "catalog:",
     "@clerk/tanstack-react-start": "catalog:",
     "@sanctuary/react-core": "workspace:*",
+    "@sanctuary/web-shell": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "@tanstack/react-devtools": "catalog:",
     "@tanstack/react-router": "catalog:",
@@ -37,42 +39,5 @@
     "oxlint": "catalog:",
     "typescript": "catalog:typescript7",
     "vite": "catalog:"
-  },
-  "nx": {
-    "targets": {
-      "build": {
-        "cache": true,
-        "inputs": [
-          "production",
-          "^production"
-        ],
-        "outputs": [
-          "{projectRoot}/.output"
-        ]
-      },
-      "typecheck": {
-        "cache": true,
-        "inputs": [
-          "default",
-          "^default"
-        ]
-      },
-      "lint": {
-        "cache": true,
-        "inputs": [
-          "default",
-          "{workspaceRoot}/.oxlintrc.json"
-        ]
-      },
-      "dev": {
-        "continuous": true
-      },
-      "preview": {
-        "continuous": true,
-        "dependsOn": [
-          "build"
-        ]
-      }
-    }
   }
 }

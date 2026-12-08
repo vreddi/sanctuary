@@ -1,0 +1,57 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "@sanctuary/web",
+  "projectType": "application",
+  "sourceRoot": "apps/web/src",
+  "targets": {
+    "build": {
+      "cache": true,
+      "inputs": [
+        "production",
+        "^production",
+        {
+          "env": "VITE_CONVEX_URL"
+        },
+        {
+          "env": "VITE_CLERK_PUBLISHABLE_KEY"
+        }
+      ],
+      "outputs": ["{projectRoot}/.output"]
+    },
+    "test": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/apps/web-*/package.json",
+        "{workspaceRoot}/apps/web-*/vite.config.ts"
+      ]
+    },
+    "typecheck": {
+      "cache": true,
+      "inputs": ["default", "^default"]
+    },
+    "lint": {
+      "cache": true,
+      "inputs": ["default", "{workspaceRoot}/.oxlintrc.json"]
+    },
+    "dev": {
+      "continuous": true,
+      "dependsOn": [
+        {
+          "projects": [
+            "@sanctuary/web-wardrobe",
+            "@sanctuary/web-fitness",
+            "@sanctuary/web-tasks",
+            "@sanctuary/web-food"
+          ],
+          "target": "dev"
+        }
+      ]
+    },
+    "preview": {
+      "continuous": true,
+      "dependsOn": ["build"]
+    }
+  }
+}

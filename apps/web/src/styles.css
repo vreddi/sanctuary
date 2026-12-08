@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@sanctuary/react-core/theme.css';
+@import '@sanctuary/web-shell/shell.css';
 
 * {
   box-sizing: border-box;

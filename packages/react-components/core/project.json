@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "name": "@sanctuary/react-core",
+  "projectType": "library",
+  "sourceRoot": "packages/react-components/core/src",
+  "targets": {
+    "typecheck": {
+      "cache": true,
+      "inputs": ["default"]
+    },
+    "lint": {
+      "cache": true,
+      "inputs": ["default", "{workspaceRoot}/.oxlintrc.json"]
+    }
+  }
+}

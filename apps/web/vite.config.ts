@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { devtools } from '@tanstack/devtools-vite';
 
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
@@ -6,10 +6,48 @@ import { nitro } from 'nitro/vite';
 
 import viteReact from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { microfrontends } from '@sanctuary/web-shell/microfrontends';
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
-  plugins: [devtools(), tailwindcss(), tanstackStart(), nitro(), viteReact()],
+  server: {
+    // Dev-only sideloading: serves each micro-frontend on this origin, as production rewrites will.
+    proxy: Object.fromEntries(
+      microfrontends.map(({ name, port }) => [
+        `^/${name}(/|\\?|$)`,
+        { target: `http://localhost:${port}`, ws: true },
+      ]),
+    ),
+  },
+  plugins: [
+    proxyFirst(),
+    devtools(),
+    tailwindcss(),
+    tanstackStart(),
+    nitro(),
+    viteReact(),
+  ],
 });
+
+// Start answers every request from middleware it adds ahead of Vite's `server.proxy`, so move the proxy to the front.
+// shortcut: finds the proxy by Vite's internal function name; throws if a Vite upgrade renames it.
+function proxyFirst(): Plugin {
+  return {
+    name: 'sanctuary:proxy-first',
+    apply: 'serve',
+    configureServer(server) {
+      return () => {
+        const { stack } = server.middlewares;
+        const i = stack.findIndex(
+          (layer) =>
+            (layer.handle as () => void).name === 'viteProxyMiddleware',
+        );
+        if (i < 0)
+          throw new Error('proxyFirst: Vite proxy middleware not found');
+        stack.unshift(...stack.splice(i, 1));
+      };
+    },
+  };
+}
 
 export default config;

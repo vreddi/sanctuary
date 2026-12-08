@@ -1,0 +1,37 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "@sanctuary/web-tasks",
+  "projectType": "application",
+  "sourceRoot": "apps/web-tasks/src",
+  "targets": {
+    "build": {
+      "cache": true,
+      "inputs": [
+        "production",
+        "^production",
+        {
+          "env": "VITE_CONVEX_URL"
+        },
+        {
+          "env": "VITE_CLERK_PUBLISHABLE_KEY"
+        }
+      ],
+      "outputs": ["{projectRoot}/.output"]
+    },
+    "typecheck": {
+      "cache": true,
+      "inputs": ["default", "^default"]
+    },
+    "lint": {
+      "cache": true,
+      "inputs": ["default", "{workspaceRoot}/.oxlintrc.json"]
+    },
+    "dev": {
+      "continuous": true
+    },
+    "preview": {
+      "continuous": true,
+      "dependsOn": ["build"]
+    }
+  }
+}

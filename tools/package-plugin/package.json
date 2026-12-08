@@ -16,28 +16,5 @@
     "@types/node": "catalog:",
     "oxlint": "catalog:",
     "typescript": "catalog:"
-  },
-  "nx": {
-    "targets": {
-      "test": {
-        "cache": true,
-        "inputs": [
-          "default"
-        ]
-      },
-      "typecheck": {
-        "cache": true,
-        "inputs": [
-          "default"
-        ]
-      },
-      "lint": {
-        "cache": true,
-        "inputs": [
-          "default",
-          "{workspaceRoot}/.oxlintrc.json"
-        ]
-      }
-    }
   }
 }
