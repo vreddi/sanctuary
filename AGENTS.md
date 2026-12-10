@@ -1,3 +1,26 @@
+# Sanctuary
+
+Sanctuary is a life-management app built on the classic "build yourself up" idea: one place that holds your real life and helps you run it and improve it. It is built for its author first and will open to the public later, so keep every piece of data owned by a user and private by default.
+
+## The idea
+
+- Life is split into domains, such as wardrobe, fitness, food and tasks. The set is not final, so do not treat any list in the code as fixed or add a domain unasked.
+- A domain stores the user's real data and helps them act on it. Wardrobe, for example, holds the clothes the user owns so they can plan outfits with confidence.
+- Home shows widgets that the domains provide. Mood tracking is the one widget every user has on home.
+- AI features (such as rendering the user in an outfit) are a later idea. Do not build them unasked.
+- The level and stat bars are placeholder UI. Do not build XP, levels or rewards on them.
+
+## Architecture
+
+- `apps/web` is the shell and home. Each domain is its own TanStack Start app in `apps/web-<name>`, served under the shell's origin at `/<name>/`. Register it in `packages/web-shell/src/microfrontends.ts`.
+- `packages/web-shell` holds what every app shares: the HTML document, the navigation and the Clerk and Convex providers.
+- Backend is Convex (`apps/web/convex`) and auth is Clerk. Do not add any other backend, database or auth.
+- Shared UI lives in `packages/react-components/*` and is shown in `apps/storybook`. Scaffold a new one with `pnpm nx g @sanctuary/package-plugin:react-component`.
+
+## UI
+
+Game feel (The Sims, GTA 6) with the polish and illustration of Robinhood. It must not fully look like a game: this is a tool for real life. Prefer custom illustrated SVG art and motion, as `packages/react-components/feeling` does, over stock component looks.
+
 <!-- nx configuration start-->
 <!-- Leave the start & end comments to automatically receive updates. -->
 
