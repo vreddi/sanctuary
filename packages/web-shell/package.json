@@ -3,6 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "dependencies": {
+    "@phosphor-icons/react": "catalog:",
+    "@sanctuary/react-core": "workspace:*"
+  },
   "sideEffects": [
     "**/*.css"
   ],

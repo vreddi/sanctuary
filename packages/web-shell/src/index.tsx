@@ -1,4 +1,14 @@
-import { HeadContent, Scripts } from '@tanstack/react-router';
+import { HeadContent, Scripts, useRouterState } from '@tanstack/react-router';
+import {
+  Barbell,
+  BowlFood,
+  CoatHanger,
+  House,
+  type Icon,
+  ListChecks,
+  MagnifyingGlass,
+} from '@phosphor-icons/react';
+import { Dock } from '@sanctuary/react-core';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { TanStackDevtools } from '@tanstack/react-devtools';
 import { ClerkProvider, useAuth } from '@clerk/tanstack-react-start';
@@ -7,6 +17,30 @@ import { ConvexProviderWithClerk } from 'convex/react-clerk';
 import { microfrontends } from './microfrontends';
 
 const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL);
+
+const appIcons: Record<(typeof microfrontends)[number]['name'], Icon> = {
+  wardrobe: CoatHanger,
+  fitness: Barbell,
+  tasks: ListChecks,
+  food: BowlFood,
+};
+
+const dockItems = [
+  { href: '/', label: 'Home', icon: House },
+  { href: '/search', label: 'Search', icon: MagnifyingGlass },
+  ...microfrontends.map(({ name, label }) => ({
+    href: `/${name}/`,
+    label,
+    icon: appIcons[name],
+  })),
+];
+
+// A micro-frontend owns one dock item (its base URL); only the web app (base '/') has several routes in the dock.
+function useDockCurrent() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const base = import.meta.env.BASE_URL;
+  return base === '/' ? pathname : base;
+}
 
 // Root route `head` shared by every app; each app passes its own title and stylesheet URL.
 export function shellHead(title: string, stylesheet: string) {
@@ -27,16 +61,13 @@ export function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body>
-        {/* Plain <a>: each app is a separate router, so crossing apps is a full page load. */}
-        <nav aria-label="Apps" className="flex gap-4 px-8 py-4 text-sm">
-          <a href="/">Home</a>
-          {microfrontends.map(({ name, label }) => (
-            <a key={name} href={`/${name}/`}>
-              {label}
-            </a>
-          ))}
-        </nav>
+      {/* Bottom padding keeps page content clear of the floating dock. */}
+      <body className="pb-32">
+        <Dock
+          items={dockItems}
+          current={useDockCurrent()}
+          className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 mx-auto w-fit [view-transition-name:dock]"
+        />
         <ClerkProvider>
           <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
             {children}

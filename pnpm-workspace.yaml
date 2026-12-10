@@ -13,6 +13,7 @@ catalog:
   '@fontsource-variable/jetbrains-mono': 5.3.0
   '@fontsource-variable/space-grotesk': 5.3.0
   '@nx/devkit': 24.1.0
+  '@phosphor-icons/react': 2.1.10
   '@nx/js': 24.1.0
   '@storybook/addon-a11y': ^10.6.10
   '@storybook/addon-docs': ^10.6.10

@@ -16,7 +16,8 @@
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "catalog:",
-    "@fontsource-variable/space-grotesk": "catalog:"
+    "@fontsource-variable/space-grotesk": "catalog:",
+    "@phosphor-icons/react": "catalog:"
   },
   "peerDependencies": {
     "react": "catalog:",
