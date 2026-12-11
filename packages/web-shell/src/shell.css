@@ -3,3 +3,10 @@
  *   @import '@sanctuary/web-shell/shell.css';
  */
 @source './';
+
+/* Apps are separate documents: cross-fade between them, while the dock (view-transition-name: dock) stays put. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
