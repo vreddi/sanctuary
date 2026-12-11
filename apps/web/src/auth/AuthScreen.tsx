@@ -135,6 +135,7 @@ export function AuthScreen({ mode }: { mode: Mode }) {
   }
 
   async function verify(value: string) {
+    if (!creating) setSignInFrom(mode);
     setStuckFor(undefined);
     const flow = creating ? signUp : signIn;
     const { error } = creating
@@ -154,6 +155,7 @@ export function AuthScreen({ mode }: { mode: Mode }) {
   }
 
   function resend() {
+    if (!creating) setSignInFrom(mode);
     setCode('');
     void (creating
       ? signUp.verifications.sendEmailCode()
