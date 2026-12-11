@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "catalog:",
+    "@fontsource-variable/outfit": "catalog:",
     "@fontsource-variable/space-grotesk": "catalog:"
   },
   "peerDependencies": {

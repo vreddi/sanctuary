@@ -1,0 +1,12 @@
+/* The "Opening your sanctuary" bar fills once; with reduced motion it is simply full. */
+@media (prefers-reduced-motion: no-preference) {
+  .auth-progress {
+    animation: auth-fill 2.4s ease-in-out backwards;
+  }
+}
+
+@keyframes auth-fill {
+  from {
+    scale: 0 1;
+  }
+}

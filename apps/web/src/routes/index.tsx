@@ -1,17 +1,20 @@
 import { useEffect } from 'react';
-import { createFileRoute } from '@tanstack/react-router';
-import {
-  Show,
-  SignInButton,
-  SignUpButton,
-  UserButton,
-  useAuth,
-} from '@clerk/tanstack-react-start';
+import { createFileRoute, redirect } from '@tanstack/react-router';
+import { createServerFn } from '@tanstack/react-start';
+import { UserButton, useAuth } from '@clerk/tanstack-react-start';
+import { auth } from '@clerk/tanstack-react-start/server';
 import { useConvexAuth, useMutation, useQuery } from 'convex/react';
 import { Card, Stat, StatBar } from '@sanctuary/react-core';
 import { api } from '../../convex/_generated/api';
 
-export const Route = createFileRoute('/')({ component: Home });
+const requireUser = createServerFn().handler(async () => {
+  if (!(await auth()).isAuthenticated) throw redirect({ to: '/sign-in' });
+});
+
+export const Route = createFileRoute('/')({
+  beforeLoad: () => requireUser(),
+  component: Home,
+});
 
 function Home() {
   return (
@@ -20,17 +23,7 @@ function Home() {
         <h1 className="text-4xl font-semibold">Character</h1>
         <div className="flex items-center gap-4">
           <Stat label="Level" value={12} />
-          <Show
-            when="signed-in"
-            fallback={
-              <>
-                <SignInButton mode="modal" />
-                <SignUpButton mode="modal" />
-              </>
-            }
-          >
-            <UserButton />
-          </Show>
+          <UserButton />
         </div>
       </header>
       <ConvexUserStatus />
