@@ -22,6 +22,7 @@ import './auth.css';
 
 type Mode = 'sign-in' | 'sign-up';
 type Fields = { firstName: string; email: string; password: string };
+const blank: Fields = { firstName: '', email: '', password: '' };
 
 const surface =
   'rounded-[18px] border border-white bg-white/70 dark:border-white/10 dark:bg-white/6';
@@ -73,7 +74,11 @@ export function AuthScreen({ mode }: { mode: Mode }) {
   const signInHook = useSignIn();
   const signUpHook = useSignUp();
   const arrive = useArrive();
-  const [filled, setFilled] = useState(0);
+  // What was typed on each tab, kept here because the form itself is rebuilt when the tab changes.
+  const [drafts, setDrafts] = useState<Record<Mode, Fields>>({
+    'sign-in': blank,
+    'sign-up': blank,
+  });
   const [email, setEmail] = useState('');
   // Both hold the mode they belong to: this screen stays mounted when the mode changes.
   const [sentFor, setSentFor] = useState<Mode>();
@@ -86,24 +91,28 @@ export function AuthScreen({ mode }: { mode: Mode }) {
   const creating = mode === 'sign-up';
   const { signIn } = signInHook;
   const { signUp } = signUpHook;
-  const { errors, fetchStatus } = creating ? signUpHook : signInHook;
-  const busy = fetchStatus === 'fetching';
+  const { errors } = creating ? signUpHook : signInHook;
+  // Either flow can be the one at work: Google, Apple and passkeys go through the sign-in on both tabs.
+  const busy = [signInHook, signUpHook].some(
+    (hook) => hook.fetchStatus === 'fetching',
+  );
   const text = copy[mode];
   const lastUsed = clerk.client?.lastAuthenticationStrategy;
   // One block stands from the start; each filled field places another.
-  const placed = 1 + filled;
+  const placed = 1 + Object.values(drafts['sign-up']).filter(Boolean).length;
   const formError =
-    // Closing the passkey sheet is a choice, not a problem to report.
-    errors.global?.find((e) => e.code !== 'passkey_retrieval_cancelled')
-      ?.message ??
+    [
+      ...((creating && signUpHook.errors.global) || []),
+      ...(signInHook.errors.global ?? []),
+    ]
+      // Closing the passkey sheet is a choice, not a problem to report.
+      .find((e) => e.code !== 'passkey_retrieval_cancelled')?.message ??
     signUp.verifications.externalAccount.error?.message ??
     (stuck
       ? 'This account needs an extra step that this screen cannot do yet.'
       : undefined);
 
   async function start({ firstName, email: emailAddress, password }: Fields) {
-    setCode('');
-    setEmail(emailAddress);
     if (creating) {
       const created = await signUp.password({
         emailAddress,
@@ -111,12 +120,15 @@ export function AuthScreen({ mode }: { mode: Mode }) {
         firstName,
       });
       if (created.error) return;
-      const sent = await signUp.verifications.sendEmailCode();
-      if (!sent.error) setSentFor(mode);
-    } else {
-      const sent = await signIn.emailCode.sendCode({ emailAddress });
-      if (!sent.error) setSentFor(mode);
     }
+    const sent = await (creating
+      ? signUp.verifications.sendEmailCode()
+      : signIn.emailCode.sendCode({ emailAddress }));
+    if (sent.error) return;
+    // The address is recorded only with its code, so a failed attempt never renames where the pending code went.
+    setCode('');
+    setEmail(emailAddress);
+    setSentFor(mode);
   }
 
   async function verify(value: string) {
@@ -268,7 +280,13 @@ export function AuthScreen({ mode }: { mode: Mode }) {
                     onChange={(event) => {
                       const value = digits(event.target.value);
                       setCode(value);
-                      if (value.length === CODE_LENGTH) void verify(value);
+                      // Only a newly completed code sends itself; a rejected one waits for an edit or for Unlock.
+                      if (
+                        value.length === CODE_LENGTH &&
+                        value !== code &&
+                        !busy
+                      )
+                        void verify(value);
                     }}
                     inputMode="numeric"
                     autoComplete="one-time-code"
@@ -351,6 +369,10 @@ export function AuthScreen({ mode }: { mode: Mode }) {
                 {/* Keyed by mode: each mode gets a fresh form, so one mode's errors never block the other. */}
                 <StartForm
                   key={mode}
+                  draft={drafts[mode]}
+                  onDraft={(fields) =>
+                    setDrafts((all) => ({ ...all, [mode]: fields }))
+                  }
                   creating={creating}
                   busy={busy}
                   submit={text.submit}
@@ -364,7 +386,6 @@ export function AuthScreen({ mode }: { mode: Mode }) {
                     password: signUpHook.errors.fields.password?.message,
                   }}
                   onStart={start}
-                  onFilled={setFilled}
                 >
                   <Problem>{formError}</Problem>
                 </StartForm>
@@ -389,15 +410,19 @@ export function AuthScreen({ mode }: { mode: Mode }) {
 
 /** The first step's form: an email to sign in, or a name, email and password to create an account. */
 function StartForm({
+  draft,
+  onDraft,
   creating,
   busy,
   submit,
   hint,
   serverProblems,
   onStart,
-  onFilled,
   children,
 }: {
+  /** What this tab's form held when it was last on screen. */
+  draft: Fields;
+  onDraft: (fields: Fields) => void;
   creating: boolean;
   busy: boolean;
   submit: string;
@@ -405,26 +430,19 @@ function StartForm({
   /** What Clerk said about a field after the last attempt. */
   serverProblems: Partial<Fields>;
   onStart: (fields: Fields) => Promise<void>;
-  /** Reports how many fields hold something, which places the blocks in the scene. */
-  onFilled: (count: number) => void;
   children: ReactNode;
 }) {
   const form = useForm({
-    defaultValues: { firstName: '', email: '', password: '' },
+    defaultValues: draft,
+    listeners: { onChange: ({ formApi }) => onDraft(formApi.state.values) },
     // Lets a submit run with a known problem, so it checks every field and shows all of them at once. Invalid values still never reach onSubmit.
     canSubmitWhenInvalid: true,
     onSubmit: ({ value }) => onStart(value),
   });
-  const filled = useStore(
-    form.store,
-    (state) => Object.values(state.values).filter(Boolean).length,
-  );
   const attempted = useStore(
     form.store,
     (state) => state.submissionAttempts > 0,
   );
-  useEffect(() => onFilled(filled), [filled, onFilled]);
-
   // A field speaks up once it has been left or a submit was tried, never while it is first being typed.
   const problem = (meta: { isBlurred: boolean; errors: unknown[] }) =>
     meta.isBlurred || attempted

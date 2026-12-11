@@ -69,7 +69,8 @@ type Piece = {
  * Throws where WebGL is missing or software-only, so the caller can show a still image instead.
  */
 export function createScene(host: HTMLElement) {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let still = calm.matches;
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'display:block;width:100%;height:100%';
   const renderer = new THREE.WebGLRenderer({
@@ -436,8 +437,10 @@ export function createScene(host: HTMLElement) {
     if (!p.shown) {
       const t = (now - p.gone) / 0.16;
       if (p.gone < 0 || t >= 1) {
+        // Reports movement once more as it disappears, so a frame is drawn without it.
+        const leaving = object.visible;
         object.visible = false;
-        return false;
+        return leaving;
       }
       object.scale.setScalar(1 - t);
       return true;
@@ -560,15 +563,33 @@ export function createScene(host: HTMLElement) {
       });
       after(settled + 0.7, () => (dolly.to = 1));
     }
-    if (still) {
-      // Reduced motion: no drops, swings or drifting, just the finished pose.
-      later.forEach((job) => job.run());
-      later = [];
-      for (const s of [swing, lit, keyIn, keyFly, dolly]) s.x = s.to;
-    }
+    if (still) settle();
     dirty = true;
     wake();
   }
+
+  /** Reduced motion: no drops, swings or drifting, just the finished pose. */
+  function settle() {
+    later.forEach((job) => job.run());
+    later = [];
+    for (const p of pieces) {
+      p.t0 = Math.min(p.t0, now - 10);
+      p.gone = -1;
+    }
+    px.to = py.to = 0;
+    for (const s of [swing, lit, keyIn, keyFly, dolly, px, py]) {
+      s.x = s.to;
+      s.v = 0;
+    }
+  }
+  // The setting can change while the scene is on screen.
+  const onCalm = () => {
+    still = calm.matches;
+    if (still) settle();
+    dirty = true;
+    wake();
+  };
+  calm.addEventListener('change', onCalm);
 
   function setTheme(dark: boolean) {
     theme = dark ? THEMES.dark : THEMES.light;
@@ -613,17 +634,19 @@ export function createScene(host: HTMLElement) {
   observer.observe(host);
 
   function onPointer(event: PointerEvent) {
+    if (still) return;
     px.to = (event.clientX / innerWidth) * 2 - 1;
     py.to = (event.clientY / innerHeight) * 2 - 1;
     wake();
   }
-  if (!still) addEventListener('pointermove', onPointer);
+  addEventListener('pointermove', onPointer);
 
   function dispose() {
     cancelAnimationFrame(raf);
     observer.disconnect();
     removeEventListener('pointermove', onPointer);
     prefersDark.removeEventListener('change', onTheme);
+    calm.removeEventListener('change', onCalm);
     // Dropping the context frees every buffer and texture at once; the canvas is ours, so nothing else needs it.
     renderer.dispose();
     renderer.forceContextLoss();
