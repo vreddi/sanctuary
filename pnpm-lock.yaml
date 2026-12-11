@@ -770,9 +770,6 @@ importers:
       '@fontsource-variable/space-grotesk':
         specifier: 'catalog:'
         version: 5.3.0
-      '@phosphor-icons/react':
-        specifier: 'catalog:'
-        version: 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@storybook/react-vite':
         specifier: 'catalog:'
@@ -792,6 +789,34 @@ importers:
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5
+      typescript:
+        specifier: catalog:typescript7
+        version: 7.0.2
+
+  packages/react-components/dock:
+    dependencies:
+      '@phosphor-icons/react':
+        specifier: 'catalog:'
+        version: 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@sanctuary/react-core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@storybook/react-vite':
+        specifier: 'catalog:'
+        version: 10.6.10(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(supports-color@7.2.0)(typescript@7.0.2)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      storybook:
+        specifier: 'catalog:'
+        version: 10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
       typescript:
         specifier: catalog:typescript7
         version: 7.0.2
@@ -826,9 +851,9 @@ importers:
       '@phosphor-icons/react':
         specifier: 'catalog:'
         version: 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@sanctuary/react-core':
+      '@sanctuary/react-dock':
         specifier: workspace:*
-        version: link:../react-components/core
+        version: link:../react-components/dock
     devDependencies:
       '@clerk/tanstack-react-start':
         specifier: 'catalog:'

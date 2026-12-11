@@ -1,5 +1,5 @@
 import type { Icon } from '@phosphor-icons/react';
-import { cx } from './cx';
+import { cx } from '@sanctuary/react-core';
 
 export type DockItem = { href: string; label: string; icon: Icon };
 

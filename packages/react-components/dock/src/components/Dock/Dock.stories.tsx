@@ -7,10 +7,10 @@ import {
   ListChecks,
   MagnifyingGlass,
 } from '@phosphor-icons/react';
-import { Dock } from '.';
+import { Dock } from './Dock';
 
 const meta = {
-  title: 'Core/Dock',
+  title: 'Components/Dock',
   component: Dock,
   args: {
     items: [

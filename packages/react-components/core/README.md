@@ -16,5 +16,5 @@ Import the design tokens once, right after Tailwind:
 ## Usage
 
 ```tsx
-import { Button, Card, Dock, Stat, StatBar } from '@sanctuary/react-core';
+import { Button, Card, Stat, StatBar } from '@sanctuary/react-core';
 ```

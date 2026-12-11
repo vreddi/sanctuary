@@ -8,7 +8,7 @@ import {
   ListChecks,
   MagnifyingGlass,
 } from '@phosphor-icons/react';
-import { Dock } from '@sanctuary/react-core';
+import { Dock } from '@sanctuary/react-dock';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { TanStackDevtools } from '@tanstack/react-devtools';
 import { ClerkProvider, useAuth } from '@clerk/tanstack-react-start';

@@ -5,7 +5,7 @@
   "type": "module",
   "dependencies": {
     "@phosphor-icons/react": "catalog:",
-    "@sanctuary/react-core": "workspace:*"
+    "@sanctuary/react-dock": "workspace:*"
   },
   "sideEffects": [
     "**/*.css"
