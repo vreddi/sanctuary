@@ -11,7 +11,7 @@ import {
 import { Dock } from '@sanctuary/react-dock';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { TanStackDevtools } from '@tanstack/react-devtools';
-import { ClerkProvider, useAuth } from '@clerk/tanstack-react-start';
+import { ClerkProvider, Show, useAuth } from '@clerk/tanstack-react-start';
 import { ConvexReactClient } from 'convex/react';
 import { ConvexProviderWithClerk } from 'convex/react-clerk';
 import { microfrontends } from './microfrontends';
@@ -63,12 +63,15 @@ export function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       {/* Bottom padding keeps page content clear of the floating dock. */}
       <body className="pb-32">
-        <Dock
-          items={dockItems}
-          current={useDockCurrent()}
-          className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 mx-auto w-fit [view-transition-name:dock]"
-        />
-        <ClerkProvider>
+        {/* The web app owns /sign-in and /sign-up for every app, so Clerk never falls back to its hosted pages. */}
+        <ClerkProvider signInUrl="/sign-in" signUpUrl="/sign-up">
+          <Show when="signed-in">
+            <Dock
+              items={dockItems}
+              current={useDockCurrent()}
+              className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 mx-auto w-fit [view-transition-name:dock]"
+            />
+          </Show>
           <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
             {children}
           </ConvexProviderWithClerk>

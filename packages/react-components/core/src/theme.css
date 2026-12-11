@@ -5,6 +5,7 @@
  */
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/outfit';
 
 /* Scans every package under packages/react-components (paths resolve relative to this file), so apps need no extra config. */
 @source '../..';
@@ -13,6 +14,7 @@
   --font-display:
     'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-soft: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
 
   /* Surfaces: a blue-violet ink rather than neutral gray. */
   --color-ink-950: oklch(0.15 0.02 275);
@@ -31,11 +33,33 @@
   --color-tasks: oklch(0.75 0.13 230);
   --color-goals: oklch(0.72 0.17 300);
   --color-wardrobe: oklch(0.78 0.14 165);
+
+  /* Light, soft direction (first used by sign-in): greige paper, charcoal ink, matte object colours. */
+  --color-canvas: #e8e4de;
+  --color-card: #f6f3ee;
+  --color-char: #1b1a19;
+  /* Darker than the Paper design (#8a857e) so small text passes 4.5:1 on canvas. */
+  --color-mute: #68635c;
+  --color-sage: #7fae88;
+  --color-blush: #efb0b3;
+  --color-apricot: #f2a14a;
+  --color-sky: #a9c6de;
+  --color-stone: #d8cbb6;
 }
 
 @layer base {
   :root {
     --accent: var(--color-glow);
+  }
+
+  /* Night values for the soft tokens. They follow the system setting; the object colours stay as they are. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-canvas: #1d1b1a;
+      --color-card: #2a2725;
+      --color-char: #f6f3ee;
+      --color-mute: #a8a29a;
+    }
   }
 
   body {
