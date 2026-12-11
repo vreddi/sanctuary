@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import {
   Barbell,
   BowlFood,
@@ -22,6 +23,15 @@ const meta = {
       { href: '/food/', label: 'Food', icon: BowlFood },
     ],
     current: '/',
+  },
+  // Only the link matching `current` is marked as the current page.
+  play: async ({ args, canvasElement }) => {
+    for (const link of within(canvasElement).getAllByRole('link')) {
+      const current = link.getAttribute('href') === args.current;
+      await expect(link.getAttribute('aria-current')).toBe(
+        current ? 'page' : null,
+      );
+    }
   },
 } satisfies Meta<typeof Dock>;
 

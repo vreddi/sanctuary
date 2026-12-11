@@ -31,7 +31,7 @@ export function Dock({ items, current, className }: DockProps) {
                 <ItemIcon
                   aria-hidden
                   weight={active ? 'fill' : 'regular'}
-                  className="size-6 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:scale-110 group-active:scale-95 motion-reduce:transition-none sm:size-7"
+                  className="size-6 transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-110 motion-safe:group-active:scale-95 sm:size-7"
                 />
                 {label}
               </a>
