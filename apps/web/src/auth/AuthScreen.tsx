@@ -83,6 +83,8 @@ export function AuthScreen({ mode }: { mode: Mode }) {
   // Both hold the mode they belong to: this screen stays mounted when the mode changes.
   const [sentFor, setSentFor] = useState<Mode>();
   const [stuckFor, setStuckFor] = useState<Mode>();
+  // The tab a sign-in request was last made from, so its error shows only there.
+  const [signInFrom, setSignInFrom] = useState<Mode>();
   const [code, setCode] = useState('');
 
   const arrived = !!isSignedIn;
@@ -103,7 +105,7 @@ export function AuthScreen({ mode }: { mode: Mode }) {
   const formError =
     [
       ...((creating && signUpHook.errors.global) || []),
-      ...(signInHook.errors.global ?? []),
+      ...((signInFrom === mode && signInHook.errors.global) || []),
     ]
       // Closing the passkey sheet is a choice, not a problem to report.
       .find((e) => e.code !== 'passkey_retrieval_cancelled')?.message ??
@@ -113,6 +115,7 @@ export function AuthScreen({ mode }: { mode: Mode }) {
       : undefined);
 
   async function start({ firstName, email: emailAddress, password }: Fields) {
+    if (!creating) setSignInFrom(mode);
     if (creating) {
       const created = await signUp.password({
         emailAddress,
@@ -341,15 +344,16 @@ export function AuthScreen({ mode }: { mode: Mode }) {
                         type="button"
                         disabled={busy}
                         // A Google or Apple account Clerk has not seen becomes a new account on the callback route.
-                        onClick={() =>
+                        onClick={() => {
+                          setSignInFrom(mode);
                           void (strategy === 'passkey'
                             ? passkey()
                             : signIn.sso({
                                 strategy,
                                 redirectUrl: '/sign-in',
                                 redirectCallbackUrl: '/sso-callback',
-                              }))
-                        }
+                              }));
+                        }}
                         className={`${surface} ${focusRing} flex h-15 items-center gap-3.5 px-5 text-left text-[17px] font-medium transition hover:bg-white dark:hover:bg-white/12`}
                       >
                         <Icon />
