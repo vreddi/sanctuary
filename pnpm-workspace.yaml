@@ -42,6 +42,7 @@ catalog:
   tslib: ^2.3.0
   typescript: ~6.0.3
   vite: ^8.0.0
+  wrangler: ^4.173.1
 
 # Named catalogs for projects that intentionally diverge from the default.
 # Reference these with `"<dep>": "catalog:<name>"`.
@@ -61,3 +62,4 @@ allowBuilds:
   esbuild: true
   lightningcss: true
   nx: true
+  workerd: true

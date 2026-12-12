@@ -24,7 +24,16 @@ const config = defineConfig({
     devtools(),
     tailwindcss(),
     tanstackStart(),
-    nitro(),
+    nitro({
+      handlers: [
+        {
+          route: '/**',
+          middleware: true,
+          handler: './src/microfrontends.server.ts',
+          env: 'cloudflare-module',
+        },
+      ],
+    }),
     viteReact(),
   ],
 });
