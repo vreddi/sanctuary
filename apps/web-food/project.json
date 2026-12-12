@@ -32,6 +32,16 @@
     "preview": {
       "continuous": true,
       "dependsOn": ["build"]
+    },
+    "deploy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "env": {
+          "NITRO_PRESET": "cloudflare_module"
+        },
+        "command": "pnpm exec vite build && pnpm exec wrangler deploy"
+      }
     }
   }
 }

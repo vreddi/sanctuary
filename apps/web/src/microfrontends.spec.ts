@@ -18,3 +18,16 @@ for (const { name, port } of microfrontends) {
     );
   });
 }
+
+// In production the web Worker forwards /<name>/* over the <NAME> service binding (microfrontends.server.ts).
+test('web binds every micro-frontend Worker', () => {
+  const read = (path: string) =>
+    JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+  assert.deepEqual(
+    read('../wrangler.json').services,
+    microfrontends.map(({ name }) => ({
+      binding: name.toUpperCase(),
+      service: read(`../../web-${name}/wrangler.json`).name,
+    })),
+  );
+});

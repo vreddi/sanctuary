@@ -28,7 +28,8 @@
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "tslib": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "wrangler": "catalog:"
   },
   "packageManager": "pnpm@12.26.0"
 }

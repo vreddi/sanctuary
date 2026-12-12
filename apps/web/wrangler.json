@@ -1,0 +1,11 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "sanctuary-web",
+  "compatibility_date": "2026-12-01",
+  "services": [
+    { "binding": "WARDROBE", "service": "sanctuary-web-wardrobe" },
+    { "binding": "FITNESS", "service": "sanctuary-web-fitness" },
+    { "binding": "TASKS", "service": "sanctuary-web-tasks" },
+    { "binding": "FOOD", "service": "sanctuary-web-food" }
+  ]
+}

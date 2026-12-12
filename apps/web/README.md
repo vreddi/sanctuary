@@ -1,6 +1,6 @@
 # Sanctuary web
 
-TanStack Start + Clerk (auth) + Convex (database, and later the agent backend). Deployed on Vercel.
+TanStack Start + Clerk (auth) + Convex (database, and later the agent backend). Deployed on Cloudflare Workers.
 
 ## First-time setup
 
@@ -14,11 +14,15 @@ TanStack Start + Clerk (auth) + Convex (database, and later the agent backend). 
 
 Convex functions live in `convex/`; commit `convex/_generated`. Users sync into the Convex `users` table on sign-in (`users.store`) and via the Clerk webhook (`convex/http.ts`).
 
-## Deploying (Vercel)
+## Deploying (Cloudflare Workers)
 
-- Vercel project root directory: `apps/web`. Build command comes from `vercel.json` (deploys Convex, then builds the app with the prod `VITE_CONVEX_URL`).
-- Vercel env vars: `CONVEX_DEPLOY_KEY` (Convex dashboard → production deploy key), `VITE_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` (production instance).
+Every push to `main` that passes CI runs the `deploy` job in `.github/workflows/ci.yml`. It runs `nx affected -t deploy`, which builds each affected app with Nitro's `cloudflare_module` preset and runs `wrangler deploy`. `apps/web`'s deploy runs `convex deploy` first. Each app is its own Worker (`sanctuary-web`, `sanctuary-web-food`, …, named in its `wrangler.json`). The `sanctuary-web` Worker forwards `/food/*` etc. to the other Workers over service bindings (`src/microfrontends.server.ts`), the production twin of the dev proxy.
+
+- GitHub secrets: `CLOUDFLARE_API_TOKEN` (the "Edit Cloudflare Workers" template), `CLOUDFLARE_ACCOUNT_ID`, `CONVEX_DEPLOY_KEY` (Convex dashboard → production deploy key), `CLERK_SECRET_KEY` (production instance; uploaded to every Worker on deploy).
+- GitHub variables: `VITE_CLERK_PUBLISHABLE_KEY` (production instance) and `VITE_CONVEX_URL` (the production `.convex.cloud` URL; the micro-frontends build with it).
+- First deploy: Actions → CI → Run workflow on `main`. A manual run deploys every app; pushes deploy only the affected ones.
 - On the Convex production deployment, set `CLERK_JWT_ISSUER_DOMAIN` to the production Clerk Frontend API URL, and add a production Clerk webhook endpoint pointing at the prod `.convex.site` URL with its own `CLERK_WEBHOOK_SIGNING_SECRET`.
+- Add the Worker's URL (or a custom domain added to the `sanctuary-web` Worker) to the production Clerk instance's allowed origins.
 
 # Getting Started
 
