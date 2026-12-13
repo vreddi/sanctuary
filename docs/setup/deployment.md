@@ -7,7 +7,7 @@ For what the services are and how they trust each other, see [systems.md](./syst
 ## The short version
 
 - **Your laptop is development.** `pnpm nx dev` runs everything locally against the Convex **dev** deployment. Nothing you do there touches the live site.
-- **Pull requests are only checked.** CI lints, tests, type-checks and builds them. Nothing deploys.
+- **Pull requests are only checked.** CI lints, tests, type-checks and builds them, and checks that every app they change has a new version. Nothing deploys.
 - **Merging to `main` deploys production.** CI checks `main` again, then deploys only the apps the merge changed to Cloudflare Workers, plus Convex **prod** when the backend could be affected.
 
 ## The journey of a change
@@ -47,6 +47,23 @@ CI uses Nx's **affected** command: it compares the commit with the last `main` c
 | Something in `apps/web` (pages, or `convex/` functions) | Convex prod, then the `web` Worker                |
 | A shared package, like `packages/web-shell`             | Every app that uses it, which is usually all five |
 | Only docs or CI config                                  | Nothing, unless an app depends on it              |
+
+## Versions
+
+Every app in `apps/` has its own version, in the `version` field of its `package.json`, with its history in a `CHANGELOG.md` next to it. Versions follow [semver](https://semver.org): **patch** for fixes, **minor** for new features, **major** for big or breaking changes.
+
+**In every pull request that changes an app**, run this once before you merge:
+
+```sh
+pnpm release                                    # asks which bump each changed app gets, and for a changelog line
+pnpm release minor -m "Plan outfits by weather" # or answer up front
+```
+
+It uses Nx [version plans](https://nx.dev/recipes/nx-release/file-based-versioning-version-plans): it writes a plan for every app the branch changes, then applies it straight away, so the pull request ends up with the new `package.json` versions and changelog entries. Commit those. Running it a second time bumps again.
+
+"Changes an app" means the same **affected** set that deploys, so editing a shared package like `packages/web-shell` bumps all five apps. CI fails a pull request when an affected app still has the version it has on `main`.
+
+**To see what's live**, press **Ctrl+Alt+D** on the site. The TanStack devtools open on a **Versions** tab listing each app's version. Each app reports its own (it serves `/<app>/version.json`), so the list shows what each Worker is actually running, even when only some apps were redeployed. The devtools are hidden until you press the shortcut, but they ship to everyone: don't put anything secret in them.
 
 ## Inside the deploy job
 
@@ -125,6 +142,7 @@ Rolling back a Worker in Cloudflare doesn't roll back Convex. If a change touche
 | `web` deploy: binding to a Worker that doesn't exist              | A section app never deployed. Run the workflow by hand.                                                                                   |
 | Live site: you can sign in, but no data loads                     | Convex prod's Clerk issuer is missing or wrong.                                                                                           |
 | A section page shows the wrong data, or an empty account          | The `VITE_CONVEX_URL` GitHub secret points at dev instead of prod.                                                                        |
+| PR check: "This app changed but its version did not"              | Run `pnpm release` and commit the result.                                                                                                 |
 | Live site: "Missing secretKey" error                              | The Clerk secret didn't reach that Worker. Check the GitHub secret, then run the workflow by hand.                                        |
 
 ## Not set up yet

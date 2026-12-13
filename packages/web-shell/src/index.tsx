@@ -9,12 +9,13 @@ import {
   MagnifyingGlass,
 } from '@phosphor-icons/react';
 import { Dock } from '@sanctuary/react-dock';
-import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
+import { TanStackRouterDevtoolsPanelInProd } from '@tanstack/react-router-devtools';
 import { TanStackDevtools } from '@tanstack/react-devtools';
 import { ClerkProvider, Show, useAuth } from '@clerk/tanstack-react-start';
 import { ConvexReactClient } from 'convex/react';
 import { ConvexProviderWithClerk } from 'convex/react-clerk';
 import { microfrontends } from './microfrontends';
+import { Versions } from './versions';
 
 const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL);
 
@@ -76,14 +77,18 @@ export function RootDocument({ children }: { children: React.ReactNode }) {
             {children}
           </ConvexProviderWithClerk>
         </ClerkProvider>
+        {/* Ships to production too, hidden until Ctrl+Alt+D (the apps' vite.config keep it in the build). */}
         <TanStackDevtools
           config={{
             position: 'bottom-right',
+            openHotkey: ['Control', 'Alt', 'D'],
+            triggerHidden: true,
           }}
           plugins={[
+            { name: 'Versions', render: <Versions />, defaultOpen: true },
             {
               name: 'Tanstack Router',
-              render: <TanStackRouterDevtoolsPanel />,
+              render: <TanStackRouterDevtoolsPanelInProd />,
             },
           ]}
         />

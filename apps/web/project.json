@@ -23,7 +23,6 @@
       "inputs": [
         "default",
         "^default",
-        "{workspaceRoot}/apps/web-*/package.json",
         "{workspaceRoot}/apps/web-*/vite.config.ts",
         "{workspaceRoot}/apps/web-*/wrangler.json"
       ]

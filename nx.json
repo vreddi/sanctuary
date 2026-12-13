@@ -22,5 +22,27 @@
       }
     }
   ],
-  "analytics": false
+  "analytics": false,
+  "release": {
+    "projects": ["apps/*"],
+    "projectsRelationship": "independent",
+    "versionPlans": true,
+    "version": {
+      "currentVersionResolver": "disk"
+    },
+    "changelog": {
+      "workspaceChangelog": false,
+      "projectChangelogs": {
+        "createRelease": false,
+        "renderOptions": {
+          "authors": false,
+          "commitReferences": false
+        }
+      }
+    },
+    "git": {
+      "commit": false,
+      "tag": false
+    }
+  }
 }
