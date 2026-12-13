@@ -8,6 +8,11 @@
 
 🚀 If you haven't connected to Nx Cloud yet, [complete your setup here](https://cloud.nx.app/get-started). Get faster builds with remote caching, distributed task execution, and self-healing CI. [See how your workspace can benefit](#nx-cloud).
 
+## Docs
+
+- [How the systems connect](docs/setup/systems.md): Clerk, Convex, Cloudflare and GitHub, the dev and prod environments, and where every key lives.
+- [How deployments work](docs/setup/deployment.md): from pull request to the live site, rollbacks and troubleshooting.
+
 ## Package management (pnpm workspaces + catalog)
 
 This repo uses [pnpm](https://pnpm.io) (version pinned via `packageManager` in `package.json`) with:

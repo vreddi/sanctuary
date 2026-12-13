@@ -5,10 +5,18 @@ on:
     branches:
       - main
   pull_request:
+  # Manual run deploys every app; use it for the first deploy.
+  workflow_dispatch:
 
 permissions:
   actions: read
   contents: read
+
+# One run per branch at a time, in push order, so an older main commit can never deploy over a newer one.
+# A queued run replaced by a newer push is cancelled; the newer run's affected range still covers its changes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   merge-validation:
@@ -37,3 +45,52 @@ jobs:
       # change. Every project defines these targets (e.g. apps/web), so new
       # projects are picked up automatically.
       - run: pnpm nx affected -t lint test build typecheck e2e
+
+  # Deploys the affected apps to Cloudflare Workers once main passes validation.
+  deploy:
+    name: deploy
+    needs: merge-validation
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+      CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
+      VITE_CLERK_PUBLISHABLE_KEY: ${{ secrets.VITE_CLERK_PUBLISHABLE_KEY }}
+      # The micro-frontends build with this; apps/web gets it from `convex deploy`.
+      VITE_CONVEX_URL: ${{ secrets.VITE_CONVEX_URL }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          filter: tree:0
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      - uses: nrwl/nx-set-shas@v4
+
+      # Manual runs deploy every app, and so does the run after a failed one: that run may have deployed part of a
+      # change, and if this commit reverts it, "affected" (measured from the last passing run) would see nothing to do.
+      - name: Choose what to deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # PR runs are skipped: a fork PR from a branch named main would match --branch, but never deploys.
+          last=$(gh run list --workflow ci.yml --branch main --status completed --limit 50 --json conclusion,event --jq 'map(select(.event != "pull_request"))[0].conclusion')
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$last" != success ]; then echo NX=run-many; else echo NX=affected; fi >> "$GITHUB_ENV"
+
+      # Uploaded with every Worker version, so rotating the GitHub secret reaches each Worker on its next deploy.
+      - run: |
+          jq -n '{CLERK_SECRET_KEY: env.CLERK_SECRET_KEY}' > "$RUNNER_TEMP/secrets.json"
+
+      # apps/web binds the micro-frontend Workers, so they must exist before it deploys.
+      - run: pnpm nx $NX -t deploy --exclude=@sanctuary/web --secrets-file="$RUNNER_TEMP/secrets.json"
+      - run: pnpm nx $NX -t deploy --exclude='*,!@sanctuary/web' --secrets-file="$RUNNER_TEMP/secrets.json"

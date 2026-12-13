@@ -24,7 +24,8 @@
         "default",
         "^default",
         "{workspaceRoot}/apps/web-*/package.json",
-        "{workspaceRoot}/apps/web-*/vite.config.ts"
+        "{workspaceRoot}/apps/web-*/vite.config.ts",
+        "{workspaceRoot}/apps/web-*/wrangler.json"
       ]
     },
     "typecheck": {
@@ -52,6 +53,16 @@
     "preview": {
       "continuous": true,
       "dependsOn": ["build"]
+    },
+    "deploy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "env": {
+          "NITRO_PRESET": "cloudflare_module"
+        },
+        "command": "pnpm exec convex deploy --cmd \"pnpm exec vite build\" --cmd-url-env-var-name VITE_CONVEX_URL && pnpm exec wrangler deploy"
+      }
     }
   }
 }
