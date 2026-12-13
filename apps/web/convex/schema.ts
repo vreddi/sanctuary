@@ -1,5 +1,6 @@
 import { defineSchema, defineTable } from 'convex/server';
 import { v } from 'convex/values';
+import { clothingFields } from './clothing';
 
 export default defineSchema({
   users: defineTable({
@@ -11,4 +12,25 @@ export default defineSchema({
     // Set on user.deleted. Live users are the rows without it.
     deletedAt: v.optional(v.number()),
   }).index('by_clerk_id', ['clerkId']),
+
+  // Wardrobe: who made the user's clothes. A user has one row per brand name; the logo lives in file storage.
+  brands: defineTable({
+    userId: v.id('users'),
+    name: v.string(),
+    logoId: v.optional(v.id('_storage')),
+  }).index('by_user', ['userId']),
+
+  // Wardrobe: the clothes a user owns. The photo lives in file storage.
+  clothing: defineTable({
+    userId: v.id('users'),
+    brandId: v.optional(v.id('brands')),
+    ...clothingFields,
+  }).index('by_user', ['userId']),
+
+  // Wardrobe: pieces saved together under a name.
+  outfits: defineTable({
+    userId: v.id('users'),
+    name: v.string(),
+    clothingIds: v.array(v.id('clothing')),
+  }).index('by_user', ['userId']),
 });
