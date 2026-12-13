@@ -173,7 +173,7 @@ Settings → Secrets and variables → Actions → **Repository secrets**. Only 
 
 ### In Cloudflare: Worker secrets
 
-Each of the five Workers holds one secret, the Clerk secret key. You never set it by hand: CI uploads it from GitHub on every deploy, so GitHub is the source of truth. Change it in GitHub, merge anything, and the Workers pick it up.
+Each of the five Workers holds one secret, the Clerk secret key. You never set it by hand: CI uploads it from GitHub on every deploy, so GitHub is the source of truth. Change it in GitHub, then run CI by hand on `main` (Actions → CI → Run workflow) so every Worker picks it up. A normal merge only redeploys the apps it changed.
 
 ### In Clerk
 
@@ -218,12 +218,12 @@ flowchart TB
 
 Rotate it at the source, then update the one place that copy lives:
 
-| Leaked                   | Make a new one in                                         | Then update                                                                     |
-| ------------------------ | --------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Cloudflare API token     | Cloudflare → My Profile → API Tokens (roll it)            | GitHub secret                                                                   |
-| Convex deploy key        | Convex → prod deployment → Settings (revoke and generate) | GitHub secret                                                                   |
-| Clerk secret key         | Clerk → API keys (roll it)                                | GitHub secret and every `.env.local`, then merge anything so the Workers get it |
-| A webhook signing secret | Clerk → Webhooks → that endpoint (roll it)                | The matching Convex deployment                                                  |
+| Leaked                   | Make a new one in                                         | Then update                                                                                 |
+| ------------------------ | --------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Cloudflare API token     | Cloudflare → My Profile → API Tokens (roll it)            | GitHub secret                                                                               |
+| Convex deploy key        | Convex → prod deployment → Settings (revoke and generate) | GitHub secret                                                                               |
+| Clerk secret key         | Clerk → API keys (roll it)                                | GitHub secret and every `.env.local`, then run CI by hand on `main` so every Worker gets it |
+| A webhook signing secret | Clerk → Webhooks → that endpoint (roll it)                | The matching Convex deployment                                                              |
 
 Public values never need rotating.
 
@@ -233,8 +233,9 @@ What changes when Sanctuary gets its own domain:
 
 1. Add the domain to the `sanctuary-web` Worker in Cloudflare.
 2. In Clerk, create the **production instance** for that domain.
-3. In GitHub, replace the two Clerk values with the production instance's keys.
+3. In GitHub, replace the two Clerk values with the production instance's keys. Nothing live changes yet: CI only reads them when it deploys.
 4. In Convex **prod**, point the issuer at the production instance, add a webhook from the production instance, and store its new signing secret.
-5. In the Clerk **development** instance, delete webhook 2. Dev keeps working as it does today.
+5. Straight after step 4, run CI by hand on `main`. It rebuilds every app with the new keys and pushes Convex again, so the site and Convex switch to the new instance together. Between steps 4 and 5, sign-in on the live site fails, and everyone has to sign in again afterwards.
+6. In the Clerk **development** instance, delete webhook 2. Dev keeps working as it does today.
 
 Development doesn't change at all.

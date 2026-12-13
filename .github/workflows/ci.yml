@@ -60,7 +60,6 @@ jobs:
       VITE_CLERK_PUBLISHABLE_KEY: ${{ secrets.VITE_CLERK_PUBLISHABLE_KEY }}
       # The micro-frontends build with this; apps/web gets it from `convex deploy`.
       VITE_CONVEX_URL: ${{ secrets.VITE_CONVEX_URL }}
-      NX: ${{ github.event_name == 'workflow_dispatch' && 'run-many' || 'affected' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -77,6 +76,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - uses: nrwl/nx-set-shas@v4
+
+      # Manual runs deploy every app, and so does the run after a failed one: that run may have deployed part of a
+      # change, and if this commit reverts it, "affected" (measured from the last passing run) would see nothing to do.
+      - name: Choose what to deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh run list --workflow ci.yml --branch main --status completed --limit 1 --json conclusion --jq '.[0].conclusion')
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$last" != success ]; then echo NX=run-many; else echo NX=affected; fi >> "$GITHUB_ENV"
 
       # Uploaded with every Worker version, so rotating the GitHub secret reaches each Worker on its next deploy.
       - run: |

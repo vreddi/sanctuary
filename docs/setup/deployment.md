@@ -94,7 +94,7 @@ On your laptop the Vite dev server does the same job: it proxies `/food/` to the
 ## Ordering and safety
 
 - **One run at a time.** CI runs on `main` queue in push order, so an older commit can never deploy over a newer one. If several pushes queue up, GitHub skips the ones in the middle, and the newest run still deploys their changes.
-- **A failed deploy is retried by the next merge.** "Affected" is measured from the last run that **passed**, so the next run deploys the failed changes again.
+- **The run after a failed one deploys everything.** A failed run may have deployed part of a change, for example Convex but not the `web` Worker. If the next commit reverts that change, "affected" (measured from the last run that **passed**) would see nothing to deploy and leave the half-deployed change live. So after any failed run on `main`, the next run deploys every app, as a manual run does.
 - **Secrets stay out of the logs.** GitHub masks them, and the Clerk secret is written to a temporary file that only exists for the run.
 
 ## Deploying by hand
@@ -103,7 +103,7 @@ On your laptop the Vite dev server does the same job: it proxies `/food/` to the
 
 - The very first deploy.
 - Re-deploying everything after changing a secret in GitHub.
-- Getting back on track after a failed run, if you don't want to wait for the next merge.
+- Getting back on track after a failed run without waiting for the next merge.
 
 ## Rolling back
 
