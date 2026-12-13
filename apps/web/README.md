@@ -16,6 +16,8 @@ Convex functions live in `convex/`; commit `convex/_generated`. Users sync into 
 
 ## Deploying (Cloudflare Workers)
 
+The full picture, with diagrams, is in [docs/setup/deployment.md](../../docs/setup/deployment.md) and [docs/setup/systems.md](../../docs/setup/systems.md).
+
 Every push to `main` that passes CI runs the `deploy` job in `.github/workflows/ci.yml`. It runs `nx affected -t deploy`, which builds each affected app with Nitro's `cloudflare_module` preset and runs `wrangler deploy`. `apps/web`'s deploy runs `convex deploy` first. Each app is its own Worker (`sanctuary-web`, `sanctuary-web-food`, …, named in its `wrangler.json`). The `sanctuary-web` Worker forwards `/food/*` etc. to the other Workers over service bindings (`src/microfrontends.server.ts`), the production twin of the dev proxy.
 
 - GitHub repository secrets: `CLOUDFLARE_API_TOKEN` (the "Edit Cloudflare Workers" template), `CLOUDFLARE_ACCOUNT_ID`, `CONVEX_DEPLOY_KEY` (Convex dashboard → production deploy key), `CLERK_SECRET_KEY` (production instance; uploaded to every Worker on deploy).
