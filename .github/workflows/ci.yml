@@ -45,6 +45,9 @@ jobs:
         if: github.event_name == 'pull_request'
         run: pnpm release --check
 
+      # tools/ scripts are not Nx projects, so their tests run here.
+      - run: node --test "tools/*.spec.mjs"
+
       - run: pnpm run fmt:check
       # Lint, test, build and typecheck only the projects affected by this
       # change. Every project defines these targets (e.g. apps/web), so new

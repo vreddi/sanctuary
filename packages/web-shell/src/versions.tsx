@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { fetchVersion } from './fetch-version';
 import { microfrontends } from './microfrontends';
 
 const apps = [
@@ -6,19 +7,16 @@ const apps = [
   ...microfrontends.map(({ name, label }) => ({ label, base: `/${name}/` })),
 ];
 
-// Devtools panel: asks every app which version it is running. Each one serves <base>version.json (vite.ts), and in
-// production the request reaches that app's own Worker, so this shows what is deployed, not what this bundle was built with.
+// Devtools panel: asks every app which version it is running. In production each request reaches that app's own
+// Worker, so this shows what is deployed, not what this bundle was built with.
 export function Versions() {
   const [versions, setVersions] = useState<Record<string, string>>({});
   useEffect(() => {
     for (const { base } of apps)
-      fetch(`${base}version.json`, { cache: 'no-store' })
-        .then((res) => (res.ok ? res.json() : Promise.reject()))
-        .then(
-          ({ version }: { version: string }) => version,
-          () => 'unreachable',
-        )
-        .then((version) => setVersions((v) => ({ ...v, [base]: version })));
+      // Functional update: answers arrive in any order, each adds its own row.
+      fetchVersion(base).then((version) =>
+        setVersions((v) => ({ ...v, [base]: version })),
+      );
   }, []);
 
   return (
