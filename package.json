@@ -14,7 +14,8 @@
     "test:no-cache": "nx run-many -t test --skip-nx-cache",
     "test:affected": "nx affected -t test",
     "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "fmt:check": "oxfmt --check",
+    "release": "node tools/release.mjs"
   },
   "private": true,
   "dependencies": {},

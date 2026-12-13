@@ -14,9 +14,11 @@
     ".": "./src/index.tsx",
     "./microfrontends": "./src/microfrontends.ts",
     "./start": "./src/start.ts",
-    "./shell.css": "./src/shell.css"
+    "./shell.css": "./src/shell.css",
+    "./vite": "./src/vite.ts"
   },
   "scripts": {
+    "test": "node --test \"src/**/*.spec.ts\"",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint -c ../../.oxlintrc.json"
   },

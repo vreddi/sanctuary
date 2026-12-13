@@ -7,6 +7,7 @@ import { nitro } from 'nitro/vite';
 import viteReact from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { microfrontends } from '@sanctuary/web-shell/microfrontends';
+import { appVersion } from '@sanctuary/web-shell/vite';
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
@@ -21,7 +22,9 @@ const config = defineConfig({
   },
   plugins: [
     proxyFirst(),
-    devtools(),
+    // Kept in production builds: Ctrl+Alt+D opens them on the live site (RootDocument).
+    devtools({ removeDevtoolsOnBuild: false }),
+    appVersion(),
     tailwindcss(),
     tanstackStart(),
     nitro({

@@ -15,6 +15,7 @@ Sanctuary is a life-management app built on the classic "build yourself up" idea
 - `apps/web` is the shell and home. Each domain is its own TanStack Start app in `apps/web-<name>`, served under the shell's origin at `/<name>/`. Register it in `packages/web-shell/src/microfrontends.ts`.
 - `packages/web-shell` holds what every app shares: the HTML document, the navigation and the Clerk and Convex providers.
 - Backend is Convex (`apps/web/convex`) and auth is Clerk. Do not add any other backend, database or auth.
+- Each app in `apps/` is versioned in its `package.json`. A PR that changes an app (or a package it uses) must run `pnpm release` and commit the version bump and changelog; CI checks this. See `docs/setup/deployment.md#versions`.
 - Shared UI lives in `packages/react-components/*` and is shown in `apps/storybook`. Scaffold a new one with `pnpm nx g @sanctuary/package-plugin:react-component`.
 
 ## UI

@@ -40,6 +40,11 @@ jobs:
 
       - uses: nrwl/nx-set-shas@v4
 
+      # Every app a PR changes (the same "affected" set that deploys) must ship a new version: run `pnpm release`.
+      - name: Check app versions
+        if: github.event_name == 'pull_request'
+        run: pnpm release --check
+
       - run: pnpm run fmt:check
       # Lint, test, build and typecheck only the projects affected by this
       # change. Every project defines these targets (e.g. apps/web), so new
