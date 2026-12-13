@@ -92,5 +92,6 @@ jobs:
           jq -n '{CLERK_SECRET_KEY: env.CLERK_SECRET_KEY}' > "$RUNNER_TEMP/secrets.json"
 
       # apps/web binds the micro-frontend Workers, so they must exist before it deploys.
-      - run: pnpm nx $NX -t deploy --exclude=@sanctuary/web --secrets-file="$RUNNER_TEMP/secrets.json"
-      - run: pnpm nx $NX -t deploy --exclude='*,!@sanctuary/web' --secrets-file="$RUNNER_TEMP/secrets.json"
+      # static: print every deploy's output (CI hides successful tasks by default), so the log shows each Worker's URL.
+      - run: pnpm nx $NX -t deploy --outputStyle=static --exclude=@sanctuary/web --secrets-file="$RUNNER_TEMP/secrets.json"
+      - run: pnpm nx $NX -t deploy --outputStyle=static --exclude='*,!@sanctuary/web' --secrets-file="$RUNNER_TEMP/secrets.json"
