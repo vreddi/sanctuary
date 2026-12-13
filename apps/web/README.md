@@ -24,7 +24,6 @@ Every push to `main` that passes CI runs the `deploy` job in `.github/workflows/
 - Also repository secrets: `VITE_CLERK_PUBLISHABLE_KEY` (production instance) and `VITE_CONVEX_URL` (the production `.convex.cloud` URL; the micro-frontends build with it).
 - First deploy: Actions → CI → Run workflow on `main`. A manual run deploys every app; pushes deploy only the affected ones.
 - On the Convex production deployment, set `CLERK_JWT_ISSUER_DOMAIN` to the production Clerk Frontend API URL, and add a production Clerk webhook endpoint pointing at the prod `.convex.site` URL with its own `CLERK_WEBHOOK_SIGNING_SECRET`.
-- Add the Worker's URL (or a custom domain added to the `sanctuary-web` Worker) to the production Clerk instance's allowed origins.
 
 # Getting Started
 
