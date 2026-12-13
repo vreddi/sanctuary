@@ -83,7 +83,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          last=$(gh run list --workflow ci.yml --branch main --status completed --limit 1 --json conclusion --jq '.[0].conclusion')
+          # PR runs are skipped: a fork PR from a branch named main would match --branch, but never deploys.
+          last=$(gh run list --workflow ci.yml --branch main --status completed --limit 50 --json conclusion,event --jq 'map(select(.event != "pull_request"))[0].conclusion')
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$last" != success ]; then echo NX=run-many; else echo NX=affected; fi >> "$GITHUB_ENV"
 
       # Uploaded with every Worker version, so rotating the GitHub secret reaches each Worker on its next deploy.

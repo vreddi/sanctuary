@@ -235,7 +235,12 @@ What changes when Sanctuary gets its own domain:
 2. In Clerk, create the **production instance** for that domain.
 3. In GitHub, replace the two Clerk values with the production instance's keys. Nothing live changes yet: CI only reads them when it deploys.
 4. In Convex **prod**, point the issuer at the production instance, add a webhook from the production instance, and store its new signing secret.
-5. Straight after step 4, run CI by hand on `main`. It rebuilds every app with the new keys and pushes Convex again, so the site and Convex switch to the new instance together. Between steps 4 and 5, sign-in on the live site fails, and everyone has to sign in again afterwards.
+5. Straight after step 4, run CI by hand on `main`. It rebuilds every app with the new keys and pushes Convex again, so the site and Convex switch to the new instance together. Between steps 4 and 5, sign-in on the live site fails, and every existing session ends.
 6. In the Clerk **development** instance, delete webhook 2. Dev keeps working as it does today.
+
+**Accounts don't move on their own.** The production instance starts with no users. Convex finds a user's data by their Clerk user ID, and a user copied to another instance gets a new ID. Before step 4, pick one:
+
+- **Start fresh.** Everyone signs up again and gets a new, empty account. Their old data stays in Convex under the old ID, unused.
+- **Carry accounts over.** Copy the users with Clerk's migration tools, then change each Convex `users` row's `clerkId` from the old ID to the new one, so people land back on their own data.
 
 Development doesn't change at all.
