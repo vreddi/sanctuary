@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,18 +16,18 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Build and deploy are separate jobs (GitHub's Pages starter layout): deploy-pages can list
+# artifacts before an upload from its own job shows up, and re-running only the failed deploy
+# job then reuses the one artifact instead of finding two.
 jobs:
-  deploy:
-    name: deploy
+  build:
+    name: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
 
       # Installs the pnpm version pinned in package.json#packageManager
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v5
         with:
@@ -41,5 +42,13 @@ jobs:
         with:
           path: apps/storybook/storybook-static
 
+  deploy:
+    name: deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
