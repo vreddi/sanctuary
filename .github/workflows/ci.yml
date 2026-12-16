@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 0
 
       # Installs the pnpm version pinned in package.json#packageManager
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v5
         with:
@@ -38,7 +38,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - uses: nrwl/nx-set-shas@v4
+      - uses: nrwl/nx-set-shas@v5
 
       # Every app a PR changes (the same "affected" set that deploys) must ship a new version: run `pnpm release`.
       - name: Check app versions
@@ -74,7 +74,7 @@ jobs:
           filter: tree:0
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v5
         with:
@@ -83,7 +83,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - uses: nrwl/nx-set-shas@v4
+      - uses: nrwl/nx-set-shas@v5
 
       # Manual runs deploy every app, and so does the run after a failed one: that run may have deployed part of a
       # change, and if this commit reverts it, "affected" (measured from the last passing run) would see nothing to do.
